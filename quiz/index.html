@@ -38,8 +38,8 @@ canvas{display:block;max-width:100%}
 .karte .url{font-size:1.5rem;font-weight:700;line-height:1.2;word-break:break-word}
 .karte svg{width:20rem;height:20rem;display:block;margin:.8rem auto}
 .code{font-size:5rem;font-weight:800;letter-spacing:.14em;line-height:1;margin-right:-.14em}
-.rechts{display:flex;flex-direction:column;min-height:0;gap:1.4rem}
-.rechts canvas{height:11.5rem;width:auto;align-self:flex-start}
+.rechts{display:flex;flex-direction:column;min-height:0;gap:1rem}
+.rechts canvas{height:8.4rem;width:auto;align-self:flex-start}
 .leute{flex:1;min-height:0;overflow:hidden;display:flex;flex-wrap:wrap;gap:1rem;align-content:flex-start}
 .kopf{display:flex;align-items:center;gap:.6rem;background:var(--dunkel);border-radius:99rem;padding:.35rem 1.2rem .35rem .5rem;font-size:1.7rem;font-weight:700;animation:plopp .45s cubic-bezier(.3,1.7,.5,1)}
 .kopf b{font-size:2.4rem;font-weight:400;line-height:1.15}
@@ -50,7 +50,7 @@ canvas{display:block;max-width:100%}
 .setz label{display:flex;gap:.5rem;align-items:center;font-weight:600}
 .setz select{background:var(--dunkel);color:var(--wolle);border:0;border-radius:8px;padding:.4em .5em}
 .setz input{width:1.3em;height:1.3em;accent-color:var(--senf)}
-.kats{display:flex;flex-wrap:wrap;gap:.4rem;font-size:1rem}
+.kats{display:flex;flex-wrap:wrap;gap:.32rem;font-size:.92rem}.kats .alle{border-radius:.5rem;opacity:1;font-weight:700;background:var(--senf);color:var(--tinte);box-shadow:none}
 .kats button{background:transparent;box-shadow:inset 0 0 0 2px rgba(248,237,217,.45);border-radius:99rem;padding:.35em .8em;opacity:.65}
 .kats button[aria-pressed=true]{background:var(--dunkel);opacity:1;font-weight:700;box-shadow:inset 0 0 0 2px var(--senf)}
 .zeile{display:flex;justify-content:space-between;align-items:center;font-size:1.7rem;font-weight:700;margin-bottom:1.1rem}
@@ -2753,6 +2753,19 @@ sport: { name: "Sport & Spiel", icon: "⛷️", typ: "m", q: `
 3|Wie viele Punkte bringt das Bullseye in der Mitte der Dartscheibe?|50|25|60|100|Die Triple-20 bringt mit 60 sogar mehr.
 3|Welche Schweizerin gewann 2022 Olympiagold im Super-G?|Lara Gut-Behrami|Corinne Suter|Michelle Gisin|Wendy Holdener|Corinne Suter holte in Peking dafür Gold in der Abfahrt.
 3|Bei welchem finnischen Wurfspiel kippt man nummerierte Hölzer um?|Mölkky|Kubb|Jenga|Boccia|Genau 50 Punkte braucht man zum Sieg.
+2|Wie viele Goldmedaillen holte Franjo von Allmen an den Winterspielen 2026?|3|1|2|4|Abfahrt, Super-G und Team-Kombination.
+2|Wo fanden die Olympischen Winterspiele 2026 statt?|Mailand und Cortina|Turin|Innsbruck|St. Moritz|
+2|Aus welchem Kanton kommt Marco Odermatt?|Nidwalden|Uri|Wallis|Bern|
+2|Welche Farbe hat das Trikot des Führenden an der Tour de France?|Gelb|Rosa|Grün|Rot|
+2|Welcher Schweizer Skispringer gewann vier Olympia-Goldmedaillen?|Simon Ammann|Andreas Küttel|Gregor Deschwanden|Killian Peier|Je zwei 2002 und 2010.
+2|Welcher Schweizer Tennisspieler gewann neben Federer drei Grand-Slam-Titel?|Stan Wawrinka|Marc Rosset|Jakob Hlasek|Marco Chiudinelli|
+2|Wer ist der schnellste Mann der Welt über 100 Meter?|Usain Bolt|Carl Lewis|Noah Lyles|Tyson Gay|9.58 Sekunden.
+2|In welcher Sportart wurde Nino Schurter zum Star?|Mountainbike|Rudern|Langlauf|Triathlon|
+3|Wie viele Medaillen gewann die Schweiz an den Winterspielen 2026?|23|15|11|31|So viele wie noch nie an Winterspielen.
+3|In welcher neuen Olympia-Sportart holte Marianne Fatton 2026 Gold?|Skibergsteigen|Snowkiten|Eisklettern|Rodeln im Team|
+3|Wer wurde 2025 im Glarnerland Schwingerkönig?|Armon Orlik|Joel Wicki|Samuel Giger|Christian Stucki|
+3|In welcher Sportart ist Armand Duplantis Weltrekordhalter?|Stabhochsprung|Weitsprung|Hochsprung|Speerwurf|
+3|Welcher Berner Radprofi trug den Spitznamen «Spartacus»?|Fabian Cancellara|Stefan Küng|Tony Rominger|Marc Hirschi|
 `},
 bunt: { name: "Querbeet", icon: "🎁", typ: "m", q: `
 1|Welcher Tag kommt nach Donnerstag?|Freitag|Mittwoch|Samstag|Montag|
@@ -2872,6 +2885,334 @@ lfc: { name: "FC Liverpool", icon: "🔴", typ: "m", q: `
 3|Welche Farben trug Liverpool in den allerersten Jahren?|Blau und Weiss|Rot und Weiss|Schwarz und Gelb|Grün und Weiss|Ausgerechnet! Rot kam erst 1896.
 3|Welcher Liverpool-Goalie köpfelte 2021 in der Nachspielzeit den Siegtreffer?|Alisson Becker|Simon Mignolet|Pepe Reina|Loris Karius|Beim 2:1 gegen West Bromwich.
 3|Welche Band machte die Hymne von Anfield 1963 berühmt?|Gerry and the Pacemakers|The Beatles|The Kinks|The Searchers|Ursprünglich stammt das Lied aus dem Musical «Carousel».
+`},
+film: { name: "Kino & Serien aktuell", icon: "🍿", typ: "m", q: `
+1|Welcher Klempner fliegt 2026 im Kino durch die Galaxie?|Super Mario|Sonic|Buzz Lightyear|Wall-E|«Der Super Mario Galaxy Film» spielte weltweit über eine Milliarde Dollar ein.
+1|Welche Spielzeugbande kam 2026 zum fünften Mal ins Kino?|Die aus «Toy Story»|Die Minions|Die Schlümpfe|Die Trolls|
+1|Womit kämpfen die Heldinnen in «KPop Demon Hunters» gegen Dämonen?|Mit Musik|Mit Schneebällen|Mit Robotern|Mit Kochlöffeln|
+1|In welcher Tierstadt spielt der Film mit Hase Judy Hopps und Fuchs Nick Wilde?|Zoomania|Madagascar|Entenhausen|Bikini Bottom|Teil 2 kam Ende 2025 ins Kino.
+1|Welches Videospiel wurde 2025 mit Jack Black verfilmt?|Minecraft|Fortnite|Tetris|Zelda|
+2|Welcher Film gewann 2026 den Oscar als bester Film?|One Battle After Another|Sinners|Hamnet|F1|Sechs Oscars holte er insgesamt.
+2|Welcher Film gewann 2026 den Oscar als bester Animationsfilm?|KPop Demon Hunters|Zoomania 2|Elio|Arco|
+2|Wer spielt Spider-Man in «Brand New Day»?|Tom Holland|Tobey Maguire|Andrew Garfield|Timothée Chalamet|
+2|Wer führte 2026 Regie bei «The Odyssey»?|Christopher Nolan|Denis Villeneuve|Steven Spielberg|James Cameron|
+2|Von welchem Star handelt der Kinofilm «Michael»?|Michael Jackson|George Michael|Michael Jordan|Michael Schumacher|
+2|Wer spielt die Modechefin Miranda Priestly in «Der Teufel trägt Prada 2»?|Meryl Streep|Anne Hathaway|Emily Blunt|Glenn Close|
+2|Wer spielt den einsamen Astronauten in «Project Hail Mary»?|Ryan Gosling|Matt Damon|Ryan Reynolds|Pedro Pascal|
+2|Wie heisst der dritte «Avatar»-Film?|Fire and Ash|The Way of Water|Ice and Snow|The Last Airbender|
+2|Welcher Star fährt im Film «F1» Rennen?|Brad Pitt|Tom Cruise|George Clooney|Keanu Reeves|
+2|In welcher Kleinstadt spielt «Stranger Things»?|Hawkins|Riverdale|Springfield|Twin Peaks|
+2|Wie heisst das unheimliche Reich in «Stranger Things» auf Englisch?|Upside Down|Dark Side|Other World|Black Lodge|
+2|An welcher Schule ist Wednesday Addams?|Nevermore|Hogwarts|Sunnydale High|Rydell High|
+2|Was trägt die riesige Puppe im ersten Spiel von «Squid Game» vor?|Rotes Licht, grünes Licht|Verstecken|Himmel und Hölle|Die Reise nach Jerusalem|
+2|Wo spielt die Serie «The Pitt»?|In einer Notaufnahme|In einem Bergwerk|An der Boxengasse|In einer Küche|Sie holte 2025 und 2026 den Emmy als beste Dramaserie.
+2|Wer spielt in «Avengers: Doomsday» den Doctor Doom?|Robert Downey Jr.|Chris Evans|Benedict Cumberbatch|Josh Brolin|Früher war er Iron Man.
+3|Wer gewann 2026 den Oscar als bester Hauptdarsteller?|Michael B. Jordan|Timothée Chalamet|Leonardo DiCaprio|Brad Pitt|Für «Sinners».
+3|Für welchen Film gewann Jessie Buckley 2026 den Oscar?|Hamnet|Bugonia|Sinners|Sentimental Value|
+3|Welche Serie stellte 2026 mit 14 Emmys einen Comedy-Rekord auf?|Widow's Bay|Hacks|The Bear|Shrinking|
+3|Welches Lied gewann 2026 als erster K-Pop-Song einen Oscar?|Golden|Dynamite|Butter|Gangnam Style|
+3|Was ist an der Serie «Adolescence» besonders gefilmt?|Jede Folge ist eine einzige Einstellung|Alles ist schwarz-weiss|Es wird nie gesprochen|Alles filmen Kinder|
+3|Was trennt die Firma Lumon in «Severance»?|Arbeits- und Privatgedächtnis|Körper und Schatten|Tag und Nacht|Zwillinge|
+3|Wie heisst der steinige Ausserirdische in «Project Hail Mary»?|Rocky|Groot|Stitch|Alf|
+`},
+musik: { name: "Musik", icon: "🎸", typ: "m", q: `
+1|Welches Instrument hat schwarze und weisse Tasten?|Klavier|Trompete|Geige|Schlagzeug|
+1|Womit spielt man eine Geige?|Mit einem Bogen|Mit einem Hammer|Mit Schlägeln|Mit einem Schlauch|
+1|Wie viele Saiten hat eine normale Gitarre?|6|4|5|8|
+1|Wer singt ganz ohne Instrumente? Wie heisst das?|A cappella|Karaoke|Playback|Solo|
+1|Wie viele Musiker spielen in einem Quartett?|4|3|5|8|
+1|Mit welchem Körperteil jodelt man?|Mit der Stimme|Mit den Füssen|Mit den Händen|Mit der Nase|
+2|Wer gewann 2024 mit «The Code» den Eurovision Song Contest für die Schweiz?|Nemo|Luca Hänni|Gjon's Tears|Zoë Më|Nemo kommt aus Biel!
+2|In welcher Stadt fand der Eurovision Song Contest 2025 statt?|Basel|Zürich|Genf|Bern|
+2|Welches Land gewann 2026 zum ersten Mal den Eurovision Song Contest?|Bulgarien|Rumänien|Malta|Zypern|Dara siegte in Wien mit «Bangaranga».
+2|Wer trat 2026 in der Halbzeitshow des Super Bowls auf?|Bad Bunny|Taylor Swift|Bruno Mars|Coldplay|
+2|Mit welchem Lied gewann ABBA 1974 den Eurovision?|Waterloo|Mamma Mia|Fernando|Super Trouper|
+2|Wie hiess der Sänger von Queen?|Freddie Mercury|Brian May|David Bowie|Mick Jagger|
+2|Wer war der Schlagzeuger der Beatles?|Ringo Starr|Paul McCartney|George Harrison|John Lennon|
+2|Aus welchem Land kommt AC/DC?|Australien|USA|England|Kanada|
+2|Aus welchem Land stammt Bob Marley?|Jamaika|Kuba|Bahamas|Haiti|
+2|Welche Berner Band sang «W. Nuss vo Bümpliz»?|Patent Ochsner|Züri West|Span|Plüsch|
+2|Welches Berner Duo landete 2018 mit «079» einen Hit?|Lo & Leduc|Greis|Baze|Müslüm|
+2|Aus welchem Land kommt die Band Krokus?|Schweiz|Deutschland|Schweden|Niederlande|Genauer: aus Solothurn.
+2|Wer komponierte «Die vier Jahreszeiten»?|Vivaldi|Bach|Mozart|Händel|
+2|In welcher Stadt wurde Mozart geboren?|Salzburg|Wien|Prag|München|
+2|Wie heisst das Anwesen von Elvis Presley?|Graceland|Neverland|Paisley Park|Dollywood|
+2|Wie heisst das Album, das Taylor Swift im Oktober 2025 herausbrachte?|The Life of a Showgirl|Midnights|Folklore|Lover|
+3|Welches Album gilt als das meistverkaufte aller Zeiten?|Thriller|Abbey Road|Back in Black|The Dark Side of the Moon|
+3|Von welchem Brand am Genfersee handelt «Smoke on the Water»?|Casino Montreux|Schloss Chillon|Hotel Lausanne-Palace|Hafen Vevey|Deep Purple sah 1971 vom Hotel aus zu.
+3|Was bedeutet «forte» in den Noten?|Laut|Leise|Schnell|Langsam|
+3|Wie viele Halbtöne hat eine Oktave?|12|8|10|7|
+3|Welches Instrument spielte Louis Armstrong?|Trompete|Saxofon|Klarinette|Klavier|
+3|Aus welcher Stadt stammt die Schweizer Rockband Gotthard?|Lugano|Andermatt|Luzern|Altdorf|
+`},
+games: { name: "Videospiele", icon: "🎮", typ: "m", q: `
+1|Welche Farbe hat die Mütze von Super Mario?|Rot|Grün|Blau|Gelb|
+1|Wie heisst Marios Bruder?|Luigi|Wario|Toad|Giovanni|
+1|Welches gelbe Pokémon ist das berühmteste?|Pikachu|Glumanda|Schiggy|Mauzi|
+1|Welches Tier ist Sonic?|Igel|Fuchs|Maus|Hase|
+1|Woraus besteht die Welt von Minecraft?|Aus Blöcken|Aus Kugeln|Aus Wolle|Aus Papier|
+1|Was macht ein Creeper in Minecraft gern?|Explodieren|Kochen|Tanzen|Fischen|
+1|Was frisst Pac-Man?|Punkte|Pizza|Pilze|Sterne|
+1|Wie heisst die Prinzessin, die Mario oft rettet?|Peach|Zelda|Daisy Duck|Elsa|
+2|Wie heisst der Held in «The Legend of Zelda»?|Link|Zelda|Ganon|Epona|Zelda ist die Prinzessin. Der Klassiker unter den Verwechslungen.
+2|Welches Spiel wurde an den Game Awards 2026 Spiel des Jahres?|Grand Theft Auto VI|007 First Light|Resident Evil Requiem|Control Resonant|
+2|Wie heissen die beiden Hauptfiguren in GTA VI?|Jason und Lucia|Tommy und Mercedes|Michael und Amanda|Franklin und Tanisha|
+2|In welcher Stadt nach dem Vorbild von Miami spielt GTA VI?|Vice City|Liberty City|Los Santos|San Fierro|
+2|Welche Konsole brachte Nintendo 2025 heraus?|Switch 2|Wii 2|GameCube 2|Super Switch|
+2|Welche Firma stellt die PlayStation her?|Sony|Microsoft|Nintendo|Sega|
+2|Womit kommt man in Fortnite auf die Insel?|Mit einem fliegenden Bus|Mit einem U-Boot|Mit einem Zug|Mit einem Drachen|
+2|Wer muss in «Among Us» enttarnt werden?|Der Impostor|Der Creeper|Der Joker|Der Phantomas|
+2|Aus welchem Land stammt Tetris?|Sowjetunion|Japan|USA|Finnland|Erfunden 1984 von Alexei Paschitnow.
+2|Aus welchem Land kommt Minecraft?|Schweden|Finnland|Kanada|Japan|
+2|Wie heisst die Archäologin aus «Tomb Raider»?|Lara Croft|Jill Valentine|Samus Aran|Ellie Williams|
+2|Aus welchem Land kommt der «Landwirtschafts-Simulator»?|Schweiz|Deutschland|Österreich|Holland|Entwickelt von Giants Software bei Zürich.
+2|Wie viele Geister jagen Pac-Man?|4|3|5|6|Blinky, Pinky, Inky und Clyde.
+2|Wie heisst der Hexer aus «The Witcher»?|Geralt|Gandalf|Arthur|Kratos|
+3|Welches Spiel wurde an den Game Awards 2025 Spiel des Jahres?|Clair Obscur: Expedition 33|Elden Ring|Baldur's Gate 3|Hollow Knight: Silksong|
+3|In welchem Spiel trat Mario 1981 zum ersten Mal auf?|Donkey Kong|Super Mario Bros.|Mario Kart|Pong|Damals hiess er noch «Jumpman».
+3|In welchem Jahr kam der Game Boy heraus?|1989|1979|1995|1999|
+3|Welches ist das meistverkaufte Videospiel der Welt?|Minecraft|Tetris auf dem Game Boy|Wii Sports|Mario Kart 8|
+3|Wie heisst der Held aus «Halo»?|Master Chief|Solid Snake|Commander Shepard|Doom Slayer|
+3|Welche Firma brachte 1972 «Pong» heraus?|Atari|Sega|Nintendo|Commodore|
+`},
+mathe: { name: "Mathematik", icon: "🧮", typ: "m", q: `
+1|Was gibt 7 × 8?|56|54|63|48|
+1|Was ist die Hälfte von 50?|25|20|30|15|
+1|Wie viele Ecken hat ein Würfel?|8|6|12|4|
+1|Was gibt 9 + 9 + 9?|27|18|29|36|
+1|Wie viele Seiten hat ein Sechseck?|6|5|8|7|
+1|Welche Zahl kommt als Nächstes: 2, 4, 6, 8, …?|10|9|12|11|
+1|Wie viel ist ein Dutzend?|12|10|20|6|
+1|Lena hat 3 Mandarinen und isst alle. Wie viele hat sie noch?|0|3|1|33|Dafür hat sie jetzt sehr orange Finger.
+2|Was gibt 12 × 12?|144|124|122|164|
+2|Wie viel sind 15 Prozent von 200?|30|15|20|45|
+2|Was ergibt 2 + 3 × 4?|14|20|24|11|Punkt vor Strich!
+2|Was ist die Quadratwurzel aus 81?|9|8|18|40.5|
+2|Wie viele Grad hat ein rechter Winkel?|90|45|180|60|
+2|Wie viel gibt die Winkelsumme in einem Dreieck?|180 Grad|90 Grad|360 Grad|270 Grad|
+2|Wie heisst die längste Seite im rechtwinkligen Dreieck?|Hypotenuse|Kathete|Diagonale|Radius|
+2|Welche dieser Zahlen ist eine Primzahl?|17|15|21|27|
+2|Welche Zahl kommt als Nächstes: 1, 1, 2, 3, 5, 8, …?|13|11|12|16|Die Fibonacci-Folge steckt auch in Tannzapfen.
+2|Wie viele Nullen hat eine Million?|6|5|7|9|
+2|Wie viele Franken kostet eine Jacke für 80 Franken mit 25 Prozent Rabatt?|60|55|65|20|
+2|Was ergibt ein Viertel plus ein Viertel?|Ein Halbes|Ein Achtel|Zwei Achtel|Drei Viertel|
+2|Womit beginnt die Kreiszahl Pi?|3.14|2.71|1.61|3.41|
+2|Was gibt minus 5 minus 3?|-8|-2|8|2|
+3|Was gibt 2 hoch 10?|1024|20|512|1000|
+3|Wie viele Nullen hat eine Milliarde?|9|6|12|10|
+3|Ein Schläger und ein Ball kosten 1.10. Der Schläger kostet 1 Franken mehr als der Ball. Was kostet der Ball?|5 Rappen|10 Rappen|1 Rappen|15 Rappen|Fast alle sagen zuerst 10 Rappen.
+3|Was ergibt die Summe aller Zahlen von 1 bis 100?|5050|5000|10100|1050|Der kleine Gauss soll das in Sekunden gerechnet haben.
+3|Was ist x, wenn 3x + 7 = 22?|5|4|7|15|
+3|Ein rechtwinkliges Dreieck hat die Katheten 3 und 4. Wie lang ist die Hypotenuse?|5|6|7|12|
+3|Wie gross ist die Wahrscheinlichkeit, mit zwei Würfeln zwei Sechsen zu werfen?|1 zu 36|1 zu 12|1 zu 6|1 zu 66|
+3|Wie heisst die Zahl unter dem Bruchstrich?|Nenner|Zähler|Teiler|Quotient|
+`},
+strom: { name: "Stromerei", icon: "⚡", typ: "m", q: `
+1|Was braucht eine Lampe, damit sie leuchtet?|Strom|Wasser|Sand|Wind im Gesicht|
+1|Welches Material leitet Strom gut?|Kupfer|Gummi|Holz|Plastik|
+1|Was darf man nie in eine Steckdose stecken?|Finger oder Gegenstände|Einen passenden Stecker|Ein geprüftes Ladegerät|Einen passenden Staubsaugerstecker|
+1|Wo sind im Haus die Sicherungen?|Im Sicherungskasten|Im Briefkasten|Im Kühlschrank|Im Kamin|
+1|Womit dreht ein Stromer Schrauben ein?|Schraubenzieher|Säge|Malerpinsel|Feile|
+2|Welche Spannung hat eine normale Schweizer Steckdose?|230 Volt|110 Volt|400 Volt|12 Volt|
+2|In welcher Einheit misst man die Stromstärke?|Ampere|Volt|Watt|Ohm|
+2|In welcher Einheit misst man den elektrischen Widerstand?|Ohm|Ampere|Volt|Hertz|
+2|Welche Farbe hat der Schutzleiter?|Grün-gelb|Hellblau|Braun|Schwarz|
+2|Welche Farbe hat der Neutralleiter heute?|Hellblau|Grün-gelb|Schwarz|Rot|
+2|Wie lange dauert die Lehre als Elektroinstallateur EFZ?|4 Jahre|2 Jahre|3 Jahre|5 Jahre|
+2|Wie lange dauert die Lehre als Montage-Elektriker EFZ?|3 Jahre|2 Jahre|4 Jahre|5 Jahre|
+2|Was macht ein FI-Schutzschalter?|Er schaltet bei Fehlerstrom ab|Er spart Strom|Er regelt die Helligkeit|Er zählt den Verbrauch|Er rettet Leben. Darum regelmässig die Testtaste drücken.
+2|Was bezahlt man auf der Stromrechnung?|Kilowattstunden|Ampere|Volt|Ohm|
+2|Wie viel Hertz hat unser Stromnetz?|50|60|100|230|
+2|Wofür steht LED?|Licht emittierende Diode|Lange Energiesparende Dauerlampe|Leiter mit Erdungsdraht|Leuchte ohne echten Draht|
+2|Was heisst «UP» beim Montieren?|Unterputz|Überputz|Unterspannung prüfen|Unter Piketteinsatz|
+2|Womit entfernt man die Isolation von einem Draht?|Abisolierzange|Rohrzange|Beisszange für Nägel|Wasserpumpenzange|
+2|Welche Spannung liegt im Drehstromnetz zwischen zwei Polleitern?|400 Volt|230 Volt|690 Volt|110 Volt|
+2|Was kommt zuerst, bevor man an einer Anlage arbeitet?|Freischalten|Pause machen|Erden mit Schraubenzieher|Lampe testen|Die erste der fünf Sicherheitsregeln.
+3|Wie lautet das ohmsche Gesetz?|U = R × I|P = U + I|R = U × I|I = R × U|
+3|Wie viel Leistung zieht ein Gerät mit 10 Ampere bei 230 Volt?|2300 Watt|23 Watt|240 Watt|1150 Watt|
+3|Bei welchem Fehlerstrom löst ein FI für den Personenschutz spätestens aus?|30 Milliampere|3 Ampere|300 Ampere|13 Ampere|
+3|Wofür steht «NIN»?|Niederspannungs-Installationsnorm|Nationales Institut für Netzstrom|Neue Industrie-Nummer|Netz-Installations-Nachweis|
+3|Was ist ein «SiNa»?|Sicherheitsnachweis|Sicherungsnagel|Signalnachricht|Silikonnaht|Den braucht es nach dem Installieren.
+3|Wofür steht ESTI?|Eidgenössisches Starkstrominspektorat|Elektro-Stromer-Team Interlaken|Erste Schweizer Techniker-Innung|Energie-Statistik International|
+3|Wie heisst der Schweizer Steckdosentyp für 16 Ampere?|T23|T13|T12|T5|
+3|Nach wem ist das Volt benannt?|Alessandro Volta|Voltaire|André-Marie Ampère|James Watt|
+3|Welcher Erfinder setzte auf Wechselstrom, gegen Edison?|Nikola Tesla|Alexander Graham Bell|Werner Siemens|Michael Faraday|
+`},
+ww2: { name: "Zweiter Weltkrieg", icon: "🕊️", typ: "m", ernst: 1, q: `
+2|Mit dem Angriff auf welches Land begann 1939 der Zweite Weltkrieg in Europa?|Polen|Frankreich|Belgien|Sowjetunion|
+2|In welchem Jahr endete der Zweite Weltkrieg?|1945|1943|1918|1949|
+2|Wer war ab 1940 britischer Premierminister?|Winston Churchill|Neville Chamberlain|Clement Attlee|Anthony Eden|
+2|Wer war General der Schweizer Armee während des Krieges?|Henri Guisan|Ulrich Wille|Guillaume-Henri Dufour|Hans Herzog|
+2|In welcher Stadt versteckte sich Anne Frank?|Amsterdam|Berlin|Brüssel|Paris|Ihr Tagebuch wird bis heute auf der ganzen Welt gelesen.
+2|Wo landeten die Alliierten am D-Day?|Normandie|Sizilien|Provence|Dänemark|Am 6. Juni 1944.
+2|Welcher japanische Angriff führte zum Kriegseintritt der USA?|Pearl Harbor|Midway|Okinawa|Singapur|Am 7. Dezember 1941.
+2|Wie hiess die deutsche Verschlüsselungsmaschine?|Enigma|Cobra|Colossus|Morse|
+2|Auf welche Stadt fiel am 6. August 1945 die erste Atombombe?|Hiroshima|Nagasaki|Tokio|Osaka|Drei Tage später folgte Nagasaki. Weit über hunderttausend Menschen starben.
+2|Zu welcher Widerstandsgruppe gehörte Sophie Scholl?|Weisse Rose|Rote Kapelle|Kreisauer Kreis|Edelweisspiraten|
+2|Wie nennt man den Mord an rund sechs Millionen Jüdinnen und Juden?|Holocaust oder Schoah|Blitzkrieg|Résistance|Appeasement|
+2|Wie hiess die Schweizer Verteidigungsstrategie in den Alpen?|Réduit|Maginot-Linie|Atlantikwall|Westwall|
+3|Auf welcher Wiese versammelte General Guisan 1940 seine Offiziere?|Rütli|Allmend Bern|Gurten|Ranft|
+3|Wie hiess der Plan zur Lebensmittelversorgung der Schweiz?|Plan Wahlen|Plan Guisan|Marshallplan|Plan Etter|Selbst Fussballplätze wurden zu Kartoffeläckern.
+3|Welche Schweizer Stadt wurde 1944 irrtümlich von US-Flugzeugen bombardiert?|Schaffhausen|Chur|Biel|Lugano|40 Menschen starben.
+3|Welcher St. Galler Polizeihauptmann rettete viele jüdische Flüchtlinge?|Paul Grüninger|Carl Lutz|Henri Guisan|Rudolf Minger|Er verlor dafür seine Stelle und wurde erst Jahrzehnte später rehabilitiert.
+3|In welcher Stadt rettete der Schweizer Diplomat Carl Lutz Zehntausende Juden?|Budapest|Wien|Prag|Warschau|
+3|Welcher Mathematiker half in Bletchley Park, die Enigma zu knacken?|Alan Turing|Kurt Gödel|John Nash|Bertrand Russell|
+3|Wie hiess der deutsche Überfall auf die Sowjetunion 1941?|Unternehmen Barbarossa|Unternehmen Overlord|Unternehmen Seelöwe|Unternehmen Walküre|
+3|In welcher Stadt erlitt die Wehrmacht 1943 eine entscheidende Niederlage?|Stalingrad|Moskau|Kiew|Warschau|
+3|Wann wurde Auschwitz befreit?|27. Januar 1945|8. Mai 1945|6. Juni 1944|1. September 1944|Heute ist das der internationale Holocaust-Gedenktag.
+3|Wann kapitulierte Deutschland in Europa?|8. Mai 1945|2. September 1945|30. April 1945|6. Juni 1945|
+3|Wer verübte am 20. Juli 1944 das Attentat auf Hitler?|Claus Schenk Graf von Stauffenberg|Georg Elser|Erwin Rommel|Dietrich Bonhoeffer|Georg Elser hatte es schon 1939 versucht.
+3|In welcher Stadt standen NS-Kriegsverbrecher nach dem Krieg vor Gericht?|Nürnberg|Berlin|Den Haag|München|
+3|Wie hiess das US-Hilfsprogramm für den Wiederaufbau Europas?|Marshallplan|New Deal|Lend-Lease|Dawes-Plan|
+3|Welche Organisation wurde 1945 gegründet, um den Frieden zu sichern?|UNO|NATO|Völkerbund|EU|
+`},
+tscherno: { name: "Tschernobyl", icon: "☢️", typ: "m", ernst: 1, q: `
+2|In welchem Jahr geschah die Katastrophe von Tschernobyl?|1986|1979|1991|2011|In der Nacht auf den 26. April.
+2|In welchem heutigen Land liegt Tschernobyl?|Ukraine|Belarus|Russland|Polen|
+2|Welche Nummer hatte der explodierte Reaktor?|4|1|2|6|
+2|Wie heisst die verlassene Stadt neben dem Kraftwerk?|Prypjat|Slawutytsch|Charkiw|Odessa|
+2|Zu welchem Staat gehörte die Ukraine 1986?|Sowjetunion|Jugoslawien|Polen|Sie war unabhängig|
+2|Welcher unbenutzte Jahrmarktsbau in Prypjat wurde zum Symbol?|Riesenrad|Achterbahn|Karussell|Geisterbahn|Es hätte wenige Tage nach dem Unglück in Betrieb gehen sollen.
+2|Was wurde in der Unglücksnacht durchgeführt?|Ein Sicherheitstest|Eine Führung|Ein Umbau|Ein Schichtfest|
+2|Wie nennt man die Menschen, die nach dem Unglück aufräumten?|Liquidatoren|Stalker|Kosmonauten|Partisanen|Es waren mehrere Hunderttausend.
+2|Wie nannte man die erste Schutzhülle aus Beton um den Reaktor?|Sarkophag|Bunker|Iglu|Kuppel|
+2|Womit misst man radioaktive Strahlung?|Geigerzähler|Barometer|Tachometer|Seismograf|
+2|Welche Stufe hat das Unglück auf der internationalen Skala für Atomunfälle?|7|5|10|3|Das ist die höchste Stufe.
+3|Welches andere Unglück hat ebenfalls die Stufe 7?|Fukushima|Harrisburg|Lucens|Windscale|
+3|In welchem Land schlugen Messgeräte im Westen zuerst Alarm?|Schweden|Deutschland|Schweiz|Norwegen|Im Kernkraftwerk Forsmark, an den Schuhen eines Arbeiters.
+3|Wer war damals Staats- und Parteichef der Sowjetunion?|Michail Gorbatschow|Leonid Breschnew|Boris Jelzin|Nikita Chruschtschow|
+3|Wann wurde der letzte Reaktor von Tschernobyl abgeschaltet?|2000|1986|1991|2011|Die anderen Blöcke liefen nach dem Unglück zunächst weiter.
+3|Seit welchem Jahr schützt eine riesige neue Stahlhülle den Reaktor?|2016|1996|2006|2022|Sie wurde auf Schienen über den alten Bau geschoben.
+3|Welcher Reaktortyp stand in Tschernobyl?|RBMK|Druckwasserreaktor|Thoriumreaktor|Fusionsreaktor|
+3|Welcher Schweizer Kanton war vom radioaktiven Regen am stärksten betroffen?|Tessin|Genf|Basel-Stadt|Neuenburg|
+3|Wie heisst die HBO-Serie von 2019 über das Unglück?|Chernobyl|The Zone|Reactor 4|Dark|
+3|Welcher Chemiker leitete die Untersuchung und ist Hauptfigur der Serie?|Waleri Legassow|Andrei Sacharow|Igor Kurtschatow|Dmitri Mendelejew|
+3|Welche seltenen Wildtiere wurden in der Sperrzone ausgesetzt?|Przewalski-Pferde|Sibirische Tiger|Moschusochsen|Schneeleoparden|Ohne Menschen hat sich dort viel Natur ausgebreitet.
+3|Wie heisst die neu gebaute Stadt für die umgesiedelten Kraftwerksleute?|Slawutytsch|Prypjat|Lwiw|Poltawa|
+`},
+got: { name: "Game of Thrones", icon: "🐉", typ: "m", q: `
+2|Wie heisst der begehrte Sitz des Königs?|Eiserner Thron|Goldener Stuhl|Drachensessel|Steinthron|
+2|Welches Tier ist auf dem Wappen der Starks?|Schattenwolf|Löwe|Hirsch|Drache|
+2|Welches Tier ist auf dem Wappen der Lannisters?|Löwe|Adler|Bär|Krake|
+2|Wie lautet das Motto der Starks?|Der Winter naht|Feuer und Blut|Hört mich brüllen|Wir säen nicht|
+2|Wie viele Drachen schlüpfen bei Daenerys?|3|1|2|5|Drogon, Rhaegal und Viserion.
+2|Wie heisst die Hauptstadt von Westeros?|Königsmund|Winterfell|Schnellwasser|Braavos|
+2|Was beschützt die Nachtwache?|Die Mauer|Den Königspalast|Die Drachen|Den Hafen|
+2|Welchen Nachnamen tragen uneheliche Kinder im Norden?|Schnee|Sand|Fluss|Stein|
+2|Wie heisst der weisse Schattenwolf von Jon Schnee?|Geist|Nymeria|Sommer|Grauwind|
+2|Wie heisst das Schwert von Arya Stark?|Nadel|Eis|Langklaue|Eidwahrer|
+2|Wer schrieb die Buchvorlage?|George R. R. Martin|J. R. R. Tolkien|Stephen King|J. K. Rowling|
+2|Wer spielt Tyrion Lannister?|Peter Dinklage|Kit Harington|Sean Bean|Charles Dance|
+2|Was zahlt ein Lannister angeblich immer?|Seine Schulden|Seine Steuern|Den Wein|Den Zoll|
+2|Wie viele Staffeln hat «Game of Thrones»?|8|7|6|10|
+2|Um welche Familie geht es in «House of the Dragon»?|Targaryen|Stark|Baratheon|Tyrell|
+2|Wer spielt Khal Drogo?|Jason Momoa|Dwayne Johnson|Pedro Pascal|Vin Diesel|
+3|Wofür steht der Name Hodor?|Halt das Tor|Hüte den Ort|Horch, der Donner|Hol das Ruder|
+3|Was heisst «Valar Morghulis»?|Alle Menschen müssen sterben|Der Winter naht|Lang lebe der König|Drachen lügen nie|
+3|In welcher kroatischen Stadt wurde Königsmund gedreht?|Dubrovnik|Split|Zadar|Pula|
+3|Wer lud zur Roten Hochzeit ein?|Walder Frey|Roose Bolton|Tywin Lannister|Petyr Baelish|
+3|Wer sitzt am Schluss von «Game of Thrones» als König auf dem Thron, oder eben im Rollstuhl?|Bran Stark|Jon Schnee|Sansa Stark|Tyrion Lannister|
+3|Wie heissen die zwei Lager in «House of the Dragon»?|Die Schwarzen und die Grünen|Die Roten und die Weissen|Die Goldenen und die Silbernen|Die Wölfe und die Löwen|
+3|Wie heisst der Bürgerkrieg der Targaryens?|Tanz der Drachen|Krieg der fünf Könige|Roberts Rebellion|Schlacht der Bastarde|
+3|Wie heisst der grösste Drache in «House of the Dragon»?|Vhagar|Caraxes|Syrax|Drogon|
+3|Wer sind die Helden in «A Knight of the Seven Kingdoms»?|Dunk und Egg|Arya und der Hund|Jaime und Brienne|Sam und Goldy|
+3|Wie heisst Egg mit richtigem Namen?|Aegon Targaryen|Eddard Stark|Egbert Tully|Edmure Frey|
+3|Welches Tier ist auf dem Wappen der Graufreuds (Greyjoy)?|Krake|Forelle|Falke|Rose|
+3|Aus welchem besonderen Material kann man Weisse Wanderer töten, ausser aus Drachenglas?|Valyrischer Stahl|Gold|Silber|Eisenholz|
+`},
+nfl: { name: "NFL", icon: "🏈", typ: "m", q: `
+1|Welche Form hat der Ball beim American Football?|Oval|Rund|Würfelförmig|Flach|
+1|Wie heisst das Endspiel der NFL?|Super Bowl|Stanley Cup|World Series|Golden Bowl|
+2|Wie viele Punkte gibt ein Touchdown?|6|7|3|5|Der Extrapunkt kommt danach.
+2|Wie viele Punkte gibt ein Field Goal?|3|1|2|6|
+2|Wie viele Teams spielen in der NFL?|32|30|28|24|
+2|Wer gewann den Super Bowl 2026?|Seattle Seahawks|New England Patriots|Kansas City Chiefs|Philadelphia Eagles|29:13 gegen die Patriots.
+2|Wie viele Super Bowls gewann Tom Brady?|7|5|6|4|
+2|Für welches Team spielt Quarterback Patrick Mahomes?|Kansas City Chiefs|Buffalo Bills|Dallas Cowboys|Green Bay Packers|
+2|Welcher Spieler wirft normalerweise die Pässe?|Quarterback|Kicker|Linebacker|Center|
+2|Mit welchem NFL-Star ist Taylor Swift liiert?|Travis Kelce|Josh Allen|Joe Burrow|Aaron Rodgers|
+2|Wie viele Versuche hat ein Team für 10 Yards?|4|3|5|6|
+2|Wie viele Footballspieler pro Team stehen gleichzeitig auf dem Feld?|11|9|12|15|
+2|Welches Team trägt einen Stern auf dem Helm?|Dallas Cowboys|Denver Broncos|Chicago Bears|Miami Dolphins|
+2|An welchem Feiertag wird in den USA traditionell Football gespielt?|Thanksgiving|Halloween|Ostermontag|Valentinstag|
+3|Wer wurde MVP des Super Bowls 2026?|Kenneth Walker III|Sam Darnold|Drake Maye|Jason Myers|
+3|Wie heisst die Trophäe für den Super-Bowl-Sieger?|Vince Lombardi Trophy|Larry O'Brien Trophy|Heisman Trophy|Commissioner's Trophy|
+3|Welches Team spielt im Lambeau Field?|Green Bay Packers|Chicago Bears|Minnesota Vikings|Detroit Lions|Der Club gehört seinen Fans.
+3|Was ist ein «Pick Six»?|Eine Interception mit Touchdown|Ein Pass über 60 Yards|Sechs Strafen in einem Spiel|Der sechste Draftpick|
+3|Wie heisst es, wenn der Quarterback mit dem Ball hinter der Linie zu Boden gebracht wird?|Sack|Fumble|Punt|Blitz|
+3|Welches Team blieb 1972 als einziges die ganze Saison ungeschlagen?|Miami Dolphins|Pittsburgh Steelers|New England Patriots|San Francisco 49ers|
+`},
+nba: { name: "NBA", icon: "🏀", typ: "m", q: `
+1|Wohin muss der Ball beim Basketball?|In den Korb|Ins Tor|Übers Netz|Ins Loch|
+1|Wie viele Basketballer pro Team stehen gleichzeitig auf dem Feld?|5|6|7|11|
+2|Welches Team gewann 2026 die NBA-Meisterschaft?|New York Knicks|San Antonio Spurs|Oklahoma City Thunder|Boston Celtics|Der erste Titel seit 1973.
+2|Bei welchem Team wurde Michael Jordan zur Legende?|Chicago Bulls|Los Angeles Lakers|Boston Celtics|Detroit Pistons|
+2|Welche Rückennummer machte Michael Jordan berühmt?|23|10|32|8|
+2|Wie viele Meistertitel gewann Michael Jordan?|6|4|5|8|
+2|Welcher Spieler ist für seine Dreier bei den Golden State Warriors berühmt?|Stephen Curry|Shaquille O'Neal|Dwight Howard|Tim Duncan|
+2|Aus welchem Land kommt Victor Wembanyama?|Frankreich|Serbien|Kamerun|Griechenland|
+2|Aus welchem Land kommt Nikola Jokić?|Serbien|Kroatien|Slowenien|Montenegro|
+2|Welcher Verteidigungskünstler aus Vevey spielte viele Jahre in der NBA?|Thabo Sefolosha|Clint Capela|Tony Parker|Rudy Gobert|
+2|Wie viele Teams spielen in der NBA?|30|32|28|24|
+2|Wie lange hat ein Team Zeit für einen Angriff?|24 Sekunden|30 Sekunden|15 Sekunden|60 Sekunden|
+2|Wie heisst das, wenn man den Ball von oben in den Korb stopft?|Dunk|Layup|Rebound|Assist|
+2|In welcher Stadt spielten Kobe Bryant und Magic Johnson?|Los Angeles|Chicago|Miami|Houston|
+2|Welcher Deutsche holte 2011 mit Dallas den Titel?|Dirk Nowitzki|Dennis Schröder|Franz Wagner|Detlef Schrempf|
+3|Wer wurde MVP der NBA-Finals 2026?|Jalen Brunson|Victor Wembanyama|Karl-Anthony Towns|OG Anunoby|
+3|Wie hoch hängt der Korb?|3.05 Meter|2.80 Meter|3.50 Meter|2.95 Meter|
+3|Wer ist Rekord-Punktesammler der NBA?|LeBron James|Kareem Abdul-Jabbar|Michael Jordan|Karl Malone|
+3|Wie viele Punkte erzielte Wilt Chamberlain 1962 in einem einzigen Spiel?|100|81|73|92|
+3|Was ist ein Triple-Double?|Zweistellige Werte in drei Statistiken|Drei Dreier hintereinander|Drei Siege mit doppelten Punkten|Sechs Fouls|
+3|Welcher Schweizer spielte als Erster in der NBA?|Thabo Sefolosha|Clint Capela|Enes Freedom|Yves Pons|
+3|Aus welcher Stadt kommt der Schweizer Center Clint Capela?|Genf|Basel|Lugano|Zürich|
+`},
+pl: { name: "Premier League", icon: "🦁", typ: "m", q: `
+1|In welchem Land wird die Premier League gespielt?|England|Schottland|Irland|USA|
+2|Wer wurde 2026 englischer Meister?|Arsenal|Manchester City|Liverpool|Chelsea|Der erste Meistertitel seit 22 Jahren.
+2|Wer war 2025/26 Torschützenkönig der Premier League?|Erling Haaland|Mohamed Salah|Bukayo Saka|Alexander Isak|27 Tore.
+2|Welcher Club spielt im Old Trafford?|Manchester United|Manchester City|Leeds United|Everton|
+2|Welcher Club spielt an der Stamford Bridge?|Chelsea|Tottenham|Fulham|West Ham|
+2|Wie heissen die Fans und Spieler von Arsenal?|Gunners|Hammers|Magpies|Foxes|
+2|Welche Farbe tragen die «Citizens» zu Hause?|Himmelblau|Rot|Gelb|Schwarz-weiss|
+2|Welcher Aussenseiter wurde 2016 sensationell Meister?|Leicester City|Burnley|Southampton|Watford|Ein Schweizer war dabei: Gökhan Inler.
+2|Wie viele Clubs spielen in der Premier League?|20|18|22|16|
+2|Wie viele Clubs steigen pro Saison ab?|3|2|4|1|
+2|Welcher Trainer prägte Manchester United 26 Jahre lang?|Alex Ferguson|Arsène Wenger|José Mourinho|Matt Busby|
+2|Welcher Schweizer war Captain bei Arsenal?|Granit Xhaka|Johan Djourou|Philippe Senderos|Stephan Lichtsteiner|
+2|Welches Tier ist auf dem Wappen von Tottenham?|Hahn|Löwe|Adler|Fuchs|
+2|Welcher Trainer holte mit Manchester City 2023 das Triple?|Pep Guardiola|Mikel Arteta|Jürgen Klopp|Roberto Mancini|
+3|Wer ist Rekordtorschütze der Premier League?|Alan Shearer|Harry Kane|Wayne Rooney|Thierry Henry|260 Tore.
+3|In welchem Jahr startete die Premier League?|1992|1982|1888|2000|
+3|Wie nennt man Arsenals ungeschlagenes Meisterteam von 2004?|The Invincibles|The Busby Babes|The Untouchables|The Crazy Gang|
+3|Welcher dieser Clubs stieg 2026 ab?|West Ham United|Tottenham|Everton|Fulham|
+3|Welcher Club heisst «The Magpies», also die Elstern?|Newcastle United|Sunderland|Brighton|Crystal Palace|
+3|Gegen wen verlor Arsenal den Champions-League-Final 2026?|Paris Saint-Germain|Real Madrid|Bayern München|Inter Mailand|Im Penaltyschiessen in Budapest.
+`},
+fussball: { name: "Fussball", icon: "⚽", typ: "m", q: `
+1|Wer darf den Ball im Strafraum mit den Händen berühren?|Der Goalie|Der Captain|Alle|Niemand|
+1|Was bedeutet eine rote Karte?|Platzverweis|Verwarnung|Auswechslung|Penalty|
+1|Wie lange dauert ein Fussballspiel ohne Nachspielzeit?|90 Minuten|60 Minuten|80 Minuten|100 Minuten|
+2|Wer wurde 2026 Fussball-Weltmeister?|Spanien|Argentinien|Frankreich|England|1:0 nach Verlängerung gegen Argentinien.
+2|Gegen wen schied die Schweiz an der WM 2026 im Viertelfinal aus?|Argentinien|Spanien|England|Kolumbien|1:3 nach Verlängerung.
+2|Gegen wen gewann die Schweiz an der WM 2026 ihr erstes WM-Penaltyschiessen?|Kolumbien|Ukraine|Marokko|Ghana|2006 gegen die Ukraine hatte sie keinen einzigen verwandelt.
+2|Welcher Aufsteiger wurde 2026 sensationell Schweizer Meister?|FC Thun|FC Aarau|FC Vaduz|Neuchâtel Xamax|
+2|Wie viele Teams spielten an der WM 2026?|48|32|24|64|Zum ersten Mal so viele.
+2|Wo fand die WM 2026 statt?|USA, Kanada und Mexiko|Brasilien und Argentinien|Spanien und Portugal|Katar|
+2|Wer gewann die Frauen-EM 2025 in der Schweiz?|England|Spanien|Deutschland|Schweden|
+2|Welches Land wurde am häufigsten Weltmeister der Männer?|Brasilien|Deutschland|Italien|Argentinien|Fünfmal.
+2|Welcher Club gewann am häufigsten die Champions League?|Real Madrid|AC Milan|Bayern München|FC Barcelona|
+2|In welchem Stadion spielt der FC Basel?|St. Jakob-Park|Wankdorf|Letzigrund|Stockhorn Arena|
+2|Wie heisst der Club aus Bern mit den gelb-schwarzen Farben?|Young Boys|Grasshoppers|Servette|Thun|
+2|Welcher Goalie parierte 2021 den letzten Penalty gegen Frankreich?|Yann Sommer|Gregor Kobel|Roman Bürki|Diego Benaglio|Der gescheiterte Schütze hiess Kylian Mbappé.
+2|In welcher Stadt hat die FIFA ihren Hauptsitz?|Zürich|Genf|Lausanne|Nyon|Die UEFA sitzt in Nyon.
+2|Wie weit ist der Penaltypunkt vom Tor entfernt?|11 Meter|9 Meter|13 Meter|16 Meter|
+3|Wer wurde als erster Spieler an zwei Weltmeisterschaften Torschützenkönig?|Kylian Mbappé|Lionel Messi|Ronaldo|Miroslav Klose|2022 und 2026.
+3|Wer schoss die «Hand Gottes»?|Diego Maradona|Pelé|Lionel Messi|Zinédine Zidane|1986 gegen England.
+3|Welcher Schweizer Club ist Rekordmeister?|Grasshoppers|FC Basel|Young Boys|Servette|
+3|Wer gewann die Champions League 2025 und 2026?|Paris Saint-Germain|Real Madrid|Arsenal|Inter Mailand|
+3|Wer ist Rekordspieler der Schweizer Männer-Nati?|Granit Xhaka|Xherdan Shaqiri|Heinz Hermann|Alain Geiger|
+3|In welchem Jahr fand die Fussball-WM in der Schweiz statt?|1954|1950|1966|1938|Das «Wunder von Bern» im Wankdorf.
+3|Mit welchem Resultat schlug Deutschland 2014 Gastgeber Brasilien?|7:1|5:0|4:1|6:2|
 `},
 emoji: { name: "Emoji-Rätsel", icon: "🤪", typ: "m", gross: 1, q: `
 1|👸❄️⛄|Die Eiskönigin|Schneewittchen|Der Polarexpress|Ice Age|
@@ -3422,7 +3763,7 @@ class Fernseher {
     Object.assign(this, { code: Array.from({ length: 4 }, () => "ABCDEFGHJKLMNPRSTUVWXYZ"[rnd(23)]).join(""), sid: uid(), leute: [], teams: [], ph: "lobby", nr: -1, liste: [], v: Date.now() },
       alt || {});
     this.set = Object.assign({ n: 20, zeit: 25, stufe: "familie", vor: false, auto: false, kats: Object.keys(KATALOG) }, lager.get("set2") || {});
-    const bekannt = this.set.bekannt || (lager.get("set2") ? Object.keys(KATALOG).filter(k => !["hockey", "biel", "lfc"].includes(k)) : Object.keys(KATALOG));
+    const bekannt = this.set.bekannt || (lager.get("set2") ? Object.keys(KATALOG).filter(k => !["hockey", "biel", "lfc", "film", "musik", "games", "mathe", "strom", "ww2", "tscherno", "got", "nfl", "nba", "pl", "fussball"].includes(k)) : Object.keys(KATALOG));
     this.set.kats = this.set.kats.filter(k => KATALOG[k]).concat(Object.keys(KATALOG).filter(k => !bekannt.includes(k) && !this.set.kats.includes(k))); this.set.bekannt = Object.keys(KATALOG); // neue Kategorien sind automatisch an
     this.v = Math.max(this.v, Date.now());
     if (alt) { this.leute.forEach(p => p.da = Date.now()); if (this.ph === "read" || this.ph === "ask") { this.nr--; this.ph = "board"; } }
@@ -3441,7 +3782,7 @@ class Fernseher {
   funk() {
     const q = this.q, z = this.ph === "reveal", s = { v: ++this.v, sid: this.sid, ph: this.ph, chef: this.chef, i: this.nr + 1, tm: this.teams.map(t => [t.id, t.name]), pl: this.leute.map(p => [p.id, p.name, p.av, p.team || "", p.kid ? 1 : 0, p.pt, p.a ? 1 : 0, z ? p.gain : 0, z ? (p.ok ? 1 : 0) : 0, p.serie, p.jh, p.jd]) };
     if (q && this.ph !== "lobby" && this.ph !== "end") {
-      s.q = { i: this.nr + 1, n: this.liste.length, k: KATALOG[q.kat].name, ic: KATALOG[q.kat].icon, typ: q.typ, gold: q.gold };
+      s.q = { i: this.nr + 1, n: this.liste.length, k: KATALOG[q.kat].name, ic: KATALOG[q.kat].icon, e: KATALOG[q.kat].ernst || 0, typ: q.typ, gold: q.gold };
       if (this.ph !== "board") Object.assign(s.q, { t: q.t, gross: q.gross, u: q.unit });
       if (this.ph === "ask" || z) Object.assign(s.q, { o: q.o, x: q.x });
       if (this.ph === "ask") { s.left = Math.max(0, this.ende - Date.now()); s.dur = this.dauer; }
@@ -3475,7 +3816,7 @@ class Fernseher {
   }
   /* --- Ablauf --- */
   waehlen() {
-    const G = { familie: [45, 40, 15], kinder: [80, 20, 0], knifflig: [5, 50, 45] }[this.set.stufe] || [45, 40, 15], ks = this.set.kats.length ? this.set.kats : Object.keys(KATALOG);
+    const G = { familie: [45, 40, 15], kinder: [80, 20, 0], knifflig: [5, 50, 45] }[this.set.stufe] || [45, 40, 15], alle = this.set.kats.length ? this.set.kats : Object.keys(KATALOG), sanft = alle.filter(k => !KATALOG[k].ernst && k !== "got"), ks = this.set.stufe === "kinder" && sanft.length ? sanft : alle;
     let ge = lager.get("gesehen") || []; const pool = {}; ks.forEach(k => pool[k] = mix(FRAGEN.filter(f => f.kat === k && (!f.bild || !f.bild.foto || FOTOS[f.bild.foto]))));
     const out = []; let sack = [];
     while (out.length < this.set.n) {
@@ -3585,11 +3926,12 @@ class Fernseher {
       <div class="rechts"><div id="t"></div><div class="leute" id="leute"></div>
       <div class="setz"><label>Fragen ${W("n", [[10, "10"], [15, "15"], [20, "20"], [30, "30"], [40, "40"], [60, "60"]])}</label><label>Zeit ${W("zeit", [[15, "15 s"], [25, "25 s"], [40, "40 s"]])}</label><label>Niveau ${W("stufe", [["kinder", "Kinder"], ["familie", "Ganze Familie"], ["knifflig", "Knifflig"]])}</label>
       <label><input type="checkbox" id="vor" ${S.vor ? "checked" : ""}>Fragen vorlesen</label><label><input type="checkbox" id="auto" ${S.auto ? "checked" : ""}>Automatisch weiter</label></div>
-      <div class="kats">${Object.keys(KATALOG).map(k => `<button data-k="${k}" aria-pressed="${S.kats.includes(k)}">${KATALOG[k].icon} ${KATALOG[k].name}</button>`).join("")}</div></div></div>`;
+      <div class="kats">${Object.keys(KATALOG).map(k => `<button data-k="${k}" aria-pressed="${S.kats.includes(k)}">${KATALOG[k].icon} ${KATALOG[k].name}</button>`).join("")}<button class="alle" id="alle">Alle an / aus</button></div></div></div>`;
       $("#t").replaceWith(titel(true)); this.leuteMalen(); ton.musikAn();
       const sp = () => lager.set("set2", S); ["n", "zeit", "stufe"].forEach(i => $("#" + i).onchange = e => { S[i] = i === "stufe" ? e.target.value : +e.target.value; sp(); e.target.blur(); });
       ["vor", "auto"].forEach(i => $("#" + i).onchange = e => { S[i] = e.target.checked; sp(); e.target.blur(); if (i === "vor" && S.vor) this.sag("Frohe Weihnachten!"); });
-      app.querySelectorAll("[data-k]").forEach(b => b.onclick = () => { const k = b.dataset.k; S.kats = S.kats.includes(k) ? S.kats.filter(x => x !== k) : [...S.kats, k]; if (!S.kats.length) S.kats = [k]; b.setAttribute("aria-pressed", S.kats.includes(k)); b.blur(); sp(); });
+      app.querySelectorAll("[data-k]").forEach(b => b.onclick = () => { const k = b.dataset.k; S.kats = S.kats.includes(k) ? S.kats.filter(x => x !== k) : [...S.kats, k]; b.setAttribute("aria-pressed", S.kats.includes(k)); b.blur(); sp(); });
+      $("#alle").onclick = e => { S.kats = S.kats.length === Object.keys(KATALOG).length ? [] : Object.keys(KATALOG); app.querySelectorAll("[data-k]").forEach(b => b.setAttribute("aria-pressed", S.kats.includes(b.dataset.k))); e.target.blur(); sp(); };
     } else if (/read|ask|reveal/.test(this.ph)) {
       const K = KATALOG[q.kat], z = this.ph === "reveal", lang = q.t.length > 75 || (z && q.fakt) ? "lang" : ""; let unten = "";
       if (this.ph === "read") unten = `<div class="warte">Aufgepasst …</div>`;
@@ -3694,8 +4036,8 @@ class Handy {
       else h += `<div class="opts">${q.o.map((o, i) => `<button class="opt f${i} ${this.ab.a === i ? "gewaehlt" : ""}" data-a="${i}" ${weg(i) ? "disabled" : ""}><b>${FORM[i]}</b><span>${esc(o)}</span></button>`).join("")}</div>`;
       h += `<div class="joker">${q.typ === "m" ? `<button id="jh" class="${m.jh === q.i ? "an" : ""}" ${m.jh > 0 ? "disabled" : ""}>50:50${m.jh > 0 && m.jh !== q.i ? " (weg)" : ""}</button>` : "<span></span>"}<button id="jd" class="${jdAn ? "an" : ""}" ${m.jd > 0 ? "disabled" : ""}>Punkte ×2${m.jd > 0 && !jdAn ? " (weg)" : ""}</button></div>`;
     } else if (s.ph === "reveal") {
-      const c = q.typ === "s" ? fmt(s.r.c, q.u) : q.o[s.r.c], gut = m.gain > 0, L = gut ? LOB : TROST;
-      h = `<div class="mitte"><div class="riesig">${gut ? "🎉" : m.a ? "🙈" : "😴"}</div><h1>${m.a ? L[(q.i * 3 + m.id.charCodeAt(1)) % L.length] : "Zu spät!"}</h1><p>Richtig ist: <strong>${esc(c)}</strong></p><p style="font-size:1.8rem;font-weight:800" class="num">+${fmt(m.gain)}</p>${m.serie >= 2 ? `<p>${m.serie} richtige am Stück 🔥</p>` : ""}</div>${reakt}${fern}`;
+      const c = q.typ === "s" ? fmt(s.r.c, q.u) : q.o[s.r.c], gut = m.gain > 0, L = q.e ? [gut ? "Richtig" : "Leider falsch"] : gut ? LOB : TROST;
+      h = `<div class="mitte"><div class="riesig">${q.e ? (gut ? "✅" : "➖") : gut ? "🎉" : m.a ? "🙈" : "😴"}</div><h1>${m.a ? L[(q.i * 3 + m.id.charCodeAt(1)) % L.length] : "Zu spät!"}</h1><p>Richtig ist: <strong>${esc(c)}</strong></p><p style="font-size:1.8rem;font-weight:800" class="num">+${fmt(m.gain)}</p>${m.serie >= 2 ? `<p>${m.serie} richtige am Stück 🔥</p>` : ""}</div>${reakt}${fern}`;
     } else {
       const [r, n] = this.rang(), e = s.ph === "end"; const T = r === 1 ? (e ? "Gewonnen!" : "Du führst!") : `Platz ${r} von ${n}`;
       h = `<div class="mitte"><div class="riesig ${r === 1 ? "hopp" : ""}">${r === 1 ? "👑" : r === 2 ? "🥈" : r === 3 ? "🥉" : AV[m.av]}</div><h1>${T}</h1><p>${fmt(m.pt)} Punkte${e ? ". Frohe Weihnachten!" : ""}</p></div>${reakt}${fern}`;
