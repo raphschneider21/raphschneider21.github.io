@@ -35,7 +35,7 @@ canvas{display:block;max-width:100%}
 .lobby{display:grid;grid-template-columns:27rem 1fr;gap:3.5rem;flex:1;min-height:0}
 .karte{background:var(--wolle);color:var(--tinte);border-radius:1.4rem;padding:1.8rem}
 .lobby .karte{text-align:center;align-self:center}
-.karte .url{font-size:1.65rem;font-weight:700;line-height:1.2;word-break:break-word}
+.karte .url{font-size:1.5rem;font-weight:700;line-height:1.2;word-break:break-word}
 .karte svg{width:20rem;height:20rem;display:block;margin:.8rem auto}
 .code{font-size:5rem;font-weight:800;letter-spacing:.14em;line-height:1;margin-right:-.14em}
 .rechts{display:flex;flex-direction:column;min-height:0;gap:1.4rem}
@@ -50,7 +50,7 @@ canvas{display:block;max-width:100%}
 .setz label{display:flex;gap:.5rem;align-items:center;font-weight:600}
 .setz select{background:var(--dunkel);color:var(--wolle);border:0;border-radius:8px;padding:.4em .5em}
 .setz input{width:1.3em;height:1.3em;accent-color:var(--senf)}
-.kats{display:flex;flex-wrap:wrap;gap:.5rem;font-size:1.12rem}
+.kats{display:flex;flex-wrap:wrap;gap:.45rem;font-size:1.02rem}
 .kats button{background:transparent;box-shadow:inset 0 0 0 2px rgba(248,237,217,.45);border-radius:99rem;padding:.35em .8em;opacity:.65}
 .kats button[aria-pressed=true]{background:var(--dunkel);opacity:1;font-weight:700;box-shadow:inset 0 0 0 2px var(--senf)}
 .zeile{display:flex;justify-content:space-between;align-items:center;font-size:1.7rem;font-weight:700;margin-bottom:1.1rem}
@@ -92,6 +92,27 @@ canvas{display:block;max-width:100%}
 @keyframes flug{to{transform:translateY(-118vh) rotate(25deg)}}
 .flocke{position:fixed;top:-3rem;z-index:15;pointer-events:none;animation:fall linear infinite}
 @keyframes fall{to{transform:translateY(112vh) rotate(300deg)}}
+.mitbild{flex:1;min-height:0;display:grid;grid-template-columns:47.25rem 1fr;gap:1.6rem;align-items:stretch}
+.rahmen{width:47.25rem;height:31.5rem;border:.6rem solid var(--wolle);border-radius:1.4rem;overflow:hidden;position:relative;background:#241012}
+.rahmen>img,.ebene,.ebene img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+.rahmen.flagge>img{object-fit:contain;padding:2.4rem;background:#8fa3b5}
+.rahmen.karten>img{object-fit:cover}
+.rahmen .quiz{position:absolute;inset:0;display:grid;place-content:center;font-size:12rem;font-weight:800;color:var(--senf)}
+.auf{animation:auf 17s cubic-bezier(.25,.1,.5,1) both}
+@keyframes auf{from{transform:scale(7)}to{transform:scale(1)}}
+.ebene.flug0{animation:hin 3s cubic-bezier(.6,0,.7,.4) both}
+@keyframes hin{0%,30%{transform:scale(1);opacity:1}92%{opacity:1}100%{transform:scale(7);opacity:0}}
+.pkt{position:absolute;width:2rem;height:2rem;margin:-1rem;border-radius:50%;background:#d3202f;border:.3rem solid #fff;box-shadow:0 0 0 .2rem rgba(43,20,22,.5)}
+.pkt:after{content:"";position:absolute;inset:-.3rem;border-radius:50%;border:.35rem solid #d3202f;animation:puls 1.5s ease-out infinite}
+@keyframes puls{to{transform:scale(3);opacity:0}}
+.quelle{position:absolute;right:.5rem;bottom:.4rem;font-size:.95rem;background:rgba(43,20,22,.8);color:#fff;padding:.15em .6em;border-radius:.4rem;max-width:95%}
+.seite{display:flex;flex-direction:column;gap:1rem;height:31.5rem;min-width:0}
+.seite .frage{font-size:2.5rem;padding:1rem 1.6rem}.seite .fakt{font-size:1.5rem;margin-top:.5rem}.seite .mitfakt{font-size:1.8rem}
+.seite .opts{grid-template-columns:1fr;gap:.75rem}.seite .opt{min-height:4.5rem;padding:.5rem 1.2rem;font-size:1.95rem}.seite .opt b{font-size:2rem}
+.seite .warte{min-height:20rem}
+.galerie{max-width:70rem;margin:0 auto;padding:1.5rem;display:grid;grid-template-columns:repeat(auto-fill,minmax(9.5rem,1fr));gap:1rem;font-size:.8rem}
+.galerie>*:first-child{grid-column:1/-1;font-size:1rem;line-height:1.5}.galerie img{width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:8px;background:var(--dunkel)}.galerie a,.fuss{color:inherit}.galerie figcaption{overflow-wrap:anywhere}
+.fuss{text-align:center;font-size:.95rem;opacity:.85}
 /* ---------- Start & Handy ---------- */
 .start,.handy{max-width:30rem;margin:0 auto;padding:1.2rem 1.1rem calc(1.4rem + env(safe-area-inset-bottom));min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;gap:1.1rem}
 .start{justify-content:center;font-size:1.1rem;gap:1.4rem}
@@ -2871,7 +2892,256 @@ schaetz: { name: "Schätzfrage", icon: "🎯", typ: "s", q: `
 `}
 };
 if (typeof module !== "undefined") module.exports = KATALOG;
-</script>
+// Bilder- und Kartenrunden
+// Fotos:      Level|Commons-Datei|RICHTIG|falsch|falsch|falsch|Wusstest du?
+// Weltkarte:  Level|RICHTIG|Laenge|Breite|ISO-Land|falsch|falsch|falsch|Wusstest du?
+// Laender:    Level|ISO-Land|RICHTIG|falsch|falsch|falsch
+// Flaggen:    Level|Code|RICHTIG|falsch|falsch|falsch|Wusstest du?
+// Schweiz:    Level|RICHTIG|Laenge|Breite|falsch|falsch|falsch|Wusstest du?
+const BILDER = {
+bild: { name: "Bilderrätsel", icon: "📷", frage: "Was versteckt sich auf dem Bild?", q: `
+1|Igel.JPG|Igel|Kaktus|Bürste|Stachelschwein|
+1|Plains_Zebra_Equus_quagga_cropped.jpg|Zebra|Tiger|Okapi|Dachs|Kein Streifenmuster gibt es zweimal.
+1|Popcorn_-_Studio_-_2011.jpg|Popcorn|Blumenkohl|Watte|Schneeflocken|
+1|Snail.jpg|Schnecke|Muschel|Ammonit|Zimtschnecke|
+1|Portrait_Hippopotamus_in_the_water.jpg|Flusspferd|Nashorn|Seekuh|Elefant|Seine nächsten lebenden Verwandten sind die Wale.
+1|Koala_climbing_tree.jpg|Koala|Faultier|Waschbär|Wombat|
+1|Giraffe_Mikumi_National_Park.jpg|Giraffe|Leopard|Lama|Gepard|
+1|Sunflower_sky_backdrop.jpg|Sonnenblume|Löwenzahn|Gänseblümchen|Ringelblume|
+1|BrezelnSalz02_(cropped).JPG|Brezel|Gipfeli|Zopf|Bagel|
+1|കൈതച്ചക്ക.jpg|Ananas|Tannzapfen|Kaktus|Artischocke|
+1|Coccinella-septempunctata-15-fws.jpg|Marienkäfer|Maikäfer|Feuerwanze|Biene|
+1|Peacock_Plumage.jpg|Pfau|Truthahn|Papagei|Fasan|
+1|Coil_plastic_and_metal_zippers.jpg|Reissverschlüsse|Bahnschienen|Zahnräder|Halsketten|
+2|Honey_comb.jpg|Honigwabe|Schwamm|Maschendraht|Basaltsäulen|
+2|Red_Panda_(24986761703).jpg|Roter Panda|Fuchs|Waschbär|Nasenbär|Er ist eher mit Waschbären verwandt als mit dem Grossen Panda.
+2|Axolotl_ganz.jpg|Axolotl|Kaulquappe|Salamander|Aal|Er kann ganze Beine nachwachsen lassen.
+2|003_Wild_Alpine_Ibex_Sunset_Creux_du_Van_Mont_Racine_Photo_by_Giles_Laurent.jpg|Steinbock|Gämse|Hirsch|Mufflon|Aufgenommen am Creux du Van, im Neuenburger Jura.
+2|Capybaracropped.jpg|Capybara|Biber|Murmeltier|Wildschwein|Das grösste Nagetier der Welt.
+2|Meerkat_(Suricata_suricatta)_Tswalu.jpg|Erdmännchen|Murmeltier|Wiesel|Präriehund|
+2|Bicho-preguiça_3.jpg|Faultier|Koala|Gibbon|Lemur|Zum Toilettengang klettert es etwa einmal pro Woche vom Baum.
+2|Hippocampus_hippocampus_(on_Ascophyllum_nodosum).jpg|Seepferdchen|Seenadel|Garnele|Seestern|
+2|Panther_Chameleon_738367_(cropped).jpg|Chamäleon|Leguan|Gecko|Frosch|
+2|Walrus_in_the_Russian_Arctic_National_Park,_Novaya_Zemlya_2015-2.jpg|Walross|Seelöwe|Seekuh|Robbe|
+2|Papageitaucher_Fratercula_arctica.jpg|Papageitaucher|Tukan|Pinguin|Elster|
+2|071_Wild_marmot_at_Grand_Muveran_Nature_Reserve_Photo_by_Giles_Laurent.jpg|Murmeltier|Biber|Hamster|Erdmännchen|
+2|Vulpes_lagopus_in_Iceland_(cropped_3).jpg|Polarfuchs|Wolf|Schneehase|Marderhund|
+2|European_badger_(Meles_meles_taxus)_Drenthe.jpg|Dachs|Stinktier|Waschbär|Marder|
+2|Irbis4.JPG|Schneeleopard|Luchs|Gepard|Jaguar|
+2|Octopus2.jpg|Krake|Qualle|Seeanemone|Muräne|
+2|Nine-banded_Armadillo.jpg|Gürteltier|Schildkröte|Ameisenbär|Assel|
+2|Alpen_Edelweiß,_Leontopodium_alpinum_2.JPG|Edelweiss|Margerite|Schneeglöckchen|Christrose|
+2|Actinidia_fruits.jpg|Kiwi|Stachelbeere|Limette|Gurke|
+2|Pitaya_cross_section_ed2.jpg|Drachenfrucht|Granatapfel|Feige|Litschi|
+2|Brussels_sprout_closeup.jpg|Rosenkohl|Salat|Wirsing|Artischocke|
+2|Artichoke_J1.jpg|Artischocke|Distel|Tannzapfen|Ananas|
+2|Walnuts_-_whole_and_open_with_halved_kernel.jpg|Baumnüsse|Haselnüsse|Mandeln|Pfirsichkerne|
+2|Pinus_coulteri_MHNT_Cone.jpg|Zapfen eines Nadelbaums|Ananas|Bienenstock|Artischocke|
+2|Fondue_dish.jpg|Fondue|Vanillepudding|Kürbissuppe|Porridge|
+2|Cocoa_Pods.JPG|Kakaofrüchte|Papayas|Mangos|Kürbisse|In jeder Frucht stecken Dutzende Kakaobohnen.
+3|Duck-billed_platypus_(Ornithorhynchus_anatinus)_Scottsdale.jpg|Schnabeltier|Biber|Ente|Otter|
+3|Myresluger2.jpg|Ameisenbär|Tapir|Stinktier|Wildschwein|
+3|Saint-Aignan_(Loir-et-Cher)._Okapi.jpg|Okapi|Zebra|Antilope|Tapir|Trotz der Streifen ist es mit der Giraffe verwandt.
+3|Underwater_photography_on_endangered_mammal_manatee.jpg|Seekuh|Walross|Delfin|Flusspferd|
+3|Alcedo_azurea_-_Julatten.jpg|Eisvogel|Kolibri|Blaumeise|Bienenfresser|
+3|Romanesco_broccoli_(Brassica_oleracea).jpg|Romanesco|Koralle|Kristall|Tannenbäumchen|Seine Spiralen wiederholen sich im Kleinen immer wieder.
+3|Saffron_-_premium_spice.jpg|Safran|Chilifäden|Rotes Garn|Rooibos-Tee|
+3|Illicium_verum_1zz.jpg|Sternanis|Nelken|Holzblumen|Kardamom|
+3|Vanilla_planifolia_(6998639597).jpg|Vanille|Bohne|Orchidee ohne Gewürz|Tabak|Vanille ist die Frucht einer Orchidee.
+3|Cinnamomum_verum_spices.jpg|Zimt|Baumrinde vom Ahorn|Zigarren|Muskat|
+3|Abacus_(PSF).png|Abakus|Xylophon|Webstuhl|Harfe|
+`},
+bau: { name: "Sehenswürdigkeiten", icon: "🗿", frage: "Wo ist das?", q: `
+1|Tour_Eiffel_Wikimedia_Commons_(cropped).jpg|Paris|London|Tokio|Brüssel|
+1|Italy_-_Pisa_-_Leaning_Tower.jpg|Pisa|Rom|Florenz|Venedig|
+1|Front_view_of_Statue_of_Liberty_(cropped).jpg|New York|Washington|Paris|Los Angeles|Ein Geschenk aus Frankreich.
+1|Matterhorn_from_Domhütte_-_2.jpg|Zermatt|Grindelwald|Davos|Engelberg|
+1|Colosseo_2020.jpg|Rom|Athen|Verona|Istanbul|
+1|Kapellbruecke.JPG|Luzern|Thun|Zürich|Schaffhausen|
+1|Bundeshaus_1128.jpg|Bern|Zürich|Lausanne|Basel|
+1|Sphinx_with_the_third_pyramid.jpg|Ägypten|Mexiko|Marokko|Jordanien|
+1|Elizabeth_Tower_and_the_north_front_of_the_Palace_of_Westminster,_London.jpg|London|Dublin|Edinburgh|Sydney|
+2|The_Great_Wall_of_China_at_Jinshanling-edit.jpg|China|Mongolei|Japan|Südkorea|
+2|Taj_Mahal_(Edited).jpeg|Indien|Iran|Türkei|Marokko|Der Grossmogul Shah Jahan liess es für seine verstorbene Frau bauen.
+2|Machu_Picchu,_2023_(012).jpg|Peru|Mexiko|Bolivien|Nepal|
+2|Stonehenge2007_07_30.jpg|England|Irland|Dänemark|Island|
+2|Al_Deir_Petra.JPG|Jordanien|Ägypten|Iran|Griechenland|
+2|Angkor_Wat.jpg|Kambodscha|Indien|Indonesien|Sri Lanka|
+2|Schloss_Neuschwanstein_(45_mm).jpg|Deutschland|Österreich|Tschechien|Rumänien|
+2|Golden_Gate_Bridge_as_seen_from_Battery_East.jpg|San Francisco|New York|Lissabon|Istanbul|
+2|View_of_Mount_Fuji_from_Ōwakudani_20211202.jpg|Japan|Chile|Island|Neuseeland|
+2|ULURU.jpg|Australien|USA|Namibia|Marokko|
+2|Brandenburger_Tor_abends.jpg|Berlin|Wien|Paris|München|
+2|Fachada_de_la_Sagrada_Familia_-_2026_-_a.jpg|Barcelona|Madrid|Lissabon|Mailand|Seit 1882 wird daran gebaut.
+2|AhuTongariki.JPG|Osterinsel|Hawaii|Madagaskar|Kreta|Sie gehört zu Chile.
+2|The_Parthenon_in_Athens.jpg|Athen|Rom|Sizilien|Ephesos|
+2|Chichen_Itza_3.jpg|Mexiko|Peru|Ägypten|Kambodscha|
+2|Saint_Basil's_Cathedral_in_Moscow.jpg|Moskau|Prag|Kiew|Helsinki|
+2|Christ_the_Redeemer_-_Cristo_Redentor.jpg|Rio de Janeiro|Lissabon|Buenos Aires|Havanna|
+2|Sydney_opera_house_side_view.jpg|Sydney|Oslo|Singapur|Dubai|
+2|Tower_Bridge_at_Dawn.jpg|London|Prag|Budapest|New York|
+2|SBB_RABe_514_DTZ_Rheinfall.jpg|Neuhausen am Rheinfall|Lauterbrunnen|Meiringen|Trümmelbach|
+2|Jet_d'eau_de_Genève_(swiss).jpg|Genf|Lausanne|Zürich|Lugano|Rund 140 Meter hoch.
+2|Zytglogge_01.jpg|Bern|Solothurn|Luzern|Freiburg|
+3|Mount_Rushmore_detail_view_(100MP).jpg|South Dakota|Texas|Kalifornien|Alaska|
+3|001_Chateau_de_Chillon_and_Dents_du_Midi_Photo_by_Giles_Laurent.jpg|Bei Montreux|Am Thunersee|Am Lago Maggiore|Am Bodensee|Schloss Chillon am Genfersee.
+3|RhB_Ge_4-4_III_UNESCO_Weltkulturerbe_auf_Landwasserviadukt.jpg|Graubünden|Wallis|Uri|Tessin|Der Landwasserviadukt bei Filisur.
+3|Switzerland,_Bettmeralp_(19505442736).jpg|Wallis|Berner Jura|Glarus|Tessin|Der Aletschgletscher.
+3|Mont-Saint-Michel_vu_du_ciel.jpg|Normandie|Provence|Cornwall|Elsass|
+3|Table_Mountain_DanieVDM.jpg|Kapstadt|Rio de Janeiro|Sydney|Honolulu|
+`},
+flagge: { name: "Flaggen", icon: "🚩", frage: "Zu welchem Land gehört diese Flagge?", q: `
+1|it|Italien|Irland|Mexiko|Ungarn|
+1|de|Deutschland|Belgien|Österreich|Spanien|
+1|fr|Frankreich|Niederlande|Italien|Luxemburg|
+1|jp|Japan|China|Südkorea|Polen|
+1|ca|Kanada|Österreich|Dänemark|Peru|
+1|at|Österreich|Polen|Lettland|Dänemark|
+1|gb|Grossbritannien|USA|Australien|Norwegen|
+1|es|Spanien|Portugal|Kolumbien|Deutschland|
+1|br|Brasilien|Portugal|Jamaika|Argentinien|
+2|se|Schweden|Finnland|Norwegen|Ukraine|
+2|no|Norwegen|Dänemark|Island|Schweden|
+2|fi|Finnland|Island|Griechenland|Estland|
+2|dk|Dänemark|Schweiz|Norwegen|England|Der Dannebrog ist eine der ältesten Staatsflaggen der Welt.
+2|gr|Griechenland|Uruguay|Finnland|Zypern|
+2|pt|Portugal|Spanien|Marokko|Italien|
+2|ie|Irland|Elfenbeinküste|Italien|Indien|
+2|be|Belgien|Deutschland|Rumänien|Tschad|
+2|nl|Niederlande|Luxemburg|Frankreich|Russland|
+2|pl|Polen|Monaco|Österreich|Indonesien|
+2|tr|Türkei|Tunesien|Pakistan|Algerien|
+2|au|Australien|Neuseeland|Grossbritannien|Fidschi|
+2|ar|Argentinien|Uruguay|Griechenland|Honduras|
+2|in|Indien|Niger|Irland|Iran|
+2|kr|Südkorea|Japan|Nordkorea|Vietnam|
+2|za|Südafrika|Jamaika|Kenia|Ghana|
+2|hr|Kroatien|Slowenien|Serbien|Slowakei|
+2|is|Island|Norwegen|Färöer|Finnland|
+2|mx|Mexiko|Italien|Iran|Bolivien|
+3|li|Liechtenstein|Haiti|Luxemburg|Monaco|1936 merkte man an Olympia, dass Haiti die gleiche Flagge hatte. Seither ist die Krone drauf.
+3|al|Albanien|Montenegro|Serbien|Georgien|
+3|cy|Zypern|Malta|Kosovo|Island|
+3|jm|Jamaika|Südafrika|Tansania|Bahamas|Eine der wenigen Flaggen ganz ohne Rot, Weiss oder Blau.
+3|ke|Kenia|Uganda|Sudan|Malawi|
+3|lb|Libanon|Zypern|Peru|Tunesien|
+3|np|Nepal|Bhutan|Sri Lanka|Tibet|
+3|bt|Bhutan|Nepal|Wales|Vietnam|
+3|ee|Estland|Lettland|Litauen|Finnland|
+3|lk|Sri Lanka|Indien|Bangladesch|Malediven|
+3|uy|Uruguay|Argentinien|Paraguay|Griechenland|
+`},
+ort: { name: "Weltkarte", icon: "📍", frage: "Welcher Ort liegt beim roten Punkt?", q: `
+1|Rom|12.5|41.9|380|Mailand|Neapel|Venedig|
+1|Paris|2.35|48.86|250|Lyon|Marseille|Bordeaux|
+1|London|-0.13|51.5|826|Manchester|Liverpool|Edinburgh|
+1|Berlin|13.4|52.52|276|München|Hamburg|Köln|
+1|New York|-74|40.71|840|Los Angeles|Chicago|Miami|
+2|Mailand|9.19|45.46|380|Turin|Bologna|Genua|
+2|Neapel|14.27|40.85|380|Palermo|Rom|Bari|
+2|Marseille|5.37|43.3|250|Nizza|Toulouse|Paris|
+2|Hamburg|9.99|53.55|276|Bremen|Berlin|Leipzig|
+2|München|11.58|48.14|276|Stuttgart|Nürnberg|Frankfurt|
+2|Wien|16.37|48.21|040|Salzburg|Graz|Innsbruck|
+2|Barcelona|2.17|41.39|724|Madrid|Valencia|Sevilla|
+2|Madrid|-3.7|40.42|724|Barcelona|Bilbao|Málaga|
+2|Lissabon|-9.14|38.72|620|Porto|Faro|Coimbra|
+2|Edinburgh|-3.19|55.95|826|Cardiff|Birmingham|London|
+2|Athen|23.73|37.98|300|Thessaloniki|Patras|Korinth|
+2|Istanbul|28.98|41.01|792|Ankara|Antalya|Izmir|
+2|Kairo|31.24|30.04|818|Assuan|Luxor|Hurghada|
+2|San Francisco|-122.42|37.77|840|Los Angeles|Seattle|San Diego|
+2|Miami|-80.19|25.76|840|New Orleans|Houston|Orlando|
+2|Las Vegas|-115.14|36.17|840|Denver|Phoenix|Dallas|
+2|Chicago|-87.63|41.88|840|Detroit|Boston|Washington|
+2|Rio de Janeiro|-43.2|-22.91|076|Brasília|Manaus|Salvador|
+2|Sydney|151.21|-33.87|036|Melbourne|Brisbane|Perth|
+2|Kapstadt|18.42|-33.92|710|Johannesburg|Durban|Pretoria|
+2|Tokio|139.69|35.68|392|Osaka|Kyoto|Sapporo|
+2|Oslo|10.75|59.91|578|Bergen|Trondheim|Tromsø|
+2|Stockholm|18.07|59.33|752|Göteborg|Malmö|Kiruna|
+2|Reykjavik|-21.9|64.15|352|Akureyri|Vík|Húsavík|
+2|Krakau|19.94|50.06|616|Warschau|Danzig|Breslau|
+3|Rovaniemi|25.73|66.5|246|Helsinki|Tampere|Turku|Dort wohnt offiziell der Weihnachtsmann.
+3|Vancouver|-123.12|49.28|124|Toronto|Calgary|Montreal|
+3|Perth|115.86|-31.95|036|Adelaide|Darwin|Sydney|
+3|Canberra|149.13|-35.28|036|Melbourne|Brisbane|Alice Springs|
+3|Lima|-77.04|-12.05|604|Cusco|Arequipa|Iquitos|
+3|Buenos Aires|-58.38|-34.6|032|Córdoba|Mendoza|Ushuaia|
+3|Ushuaia|-68.3|-54.8|032|Bariloche|Rosario|Salta|Sie gilt als südlichste Stadt der Welt.
+3|Mexiko-Stadt|-99.13|19.43|484|Cancún|Guadalajara|Tijuana|
+3|Dubrovnik|18.09|42.65|191|Split|Zagreb|Zadar|
+3|Bangkok|100.5|13.76|764|Chiang Mai|Phuket|Pattaya|
+3|Auckland|174.76|-36.85|554|Wellington|Queenstown|Christchurch|
+3|Venedig|12.34|45.44|380|Triest|Florenz|Rimini|
+3|Porto|-8.61|41.15|620|Lissabon|Braga|Lagos|
+`},
+land: { name: "Welches Land?", icon: "🌐", frage: "Welches Land ist rot markiert?", q: `
+1|380|Italien|Griechenland|Spanien|Kroatien|
+1|250|Frankreich|Deutschland|Spanien|Belgien|
+1|276|Deutschland|Polen|Frankreich|Österreich|
+1|724|Spanien|Portugal|Italien|Türkei|
+1|036|Australien|Neuseeland|Südafrika|Indonesien|
+1|076|Brasilien|Argentinien|Kolumbien|Mexiko|
+2|620|Portugal|Irland|Spanien|Marokko|
+2|752|Schweden|Norwegen|Finnland|Dänemark|
+2|246|Finnland|Schweden|Estland|Norwegen|
+2|208|Dänemark|Niederlande|Schweden|Estland|
+2|352|Island|Irland|Grönland|Neuseeland|
+2|616|Polen|Tschechien|Rumänien|Ungarn|
+2|040|Österreich|Slowakei|Schweiz|Ungarn|
+2|300|Griechenland|Albanien|Türkei|Italien|
+2|152|Chile|Argentinien|Peru|Ecuador|Über 4000 Kilometer lang, aber im Schnitt keine 200 breit.
+2|818|Ägypten|Libyen|Sudan|Algerien|
+2|450|Madagaskar|Sri Lanka|Kuba|Mosambik|
+2|764|Thailand|Vietnam|Malaysia|Myanmar|
+2|192|Kuba|Jamaika|Haiti|Puerto Rico|
+3|348|Ungarn|Slowakei|Rumänien|Bulgarien|
+3|100|Bulgarien|Rumänien|Serbien|Ungarn|
+3|428|Lettland|Litauen|Estland|Belarus|
+3|496|Mongolei|Kasachstan|China|Nepal|
+3|068|Bolivien|Paraguay|Ecuador|Peru|
+3|404|Kenia|Tansania|Äthiopien|Uganda|
+3|704|Vietnam|Laos|Kambodscha|Thailand|
+3|056|Belgien|Niederlande|Luxemburg|Dänemark|
+3|604|Peru|Ecuador|Bolivien|Kolumbien|
+`},
+chort: { name: "Schweizerkarte", icon: "🏔️", frage: "Welcher Ort liegt beim roten Punkt?", q: `
+1|Bern|7.447|46.948|Zürich|Luzern|Basel|
+1|Genf|6.143|46.204|Lausanne|Neuenburg|Sitten|
+1|Zürich|8.541|47.374|Bern|Winterthur|St. Gallen|
+1|Basel|7.589|47.557|Schaffhausen|Biel|Zürich|
+2|Biel|7.247|47.137|Solothurn|Thun|Neuenburg|
+2|Luzern|8.309|47.05|Zug|Bern|Schwyz|
+2|Lugano|8.951|46.005|Bellinzona|Locarno|Chiasso|
+2|Lausanne|6.633|46.52|Montreux|Genf|Freiburg|
+2|St. Gallen|9.377|47.424|Winterthur|Chur|Frauenfeld|
+2|Chur|9.53|46.85|Davos|Glarus|St. Moritz|Sie gilt als älteste Stadt der Schweiz.
+2|Zermatt|7.749|46.02|Verbier|Saas-Fee|Grindelwald|
+2|St. Moritz|9.84|46.497|Davos|Arosa|Chur|
+2|Interlaken|7.863|46.686|Thun|Meiringen|Gstaad|
+2|Schaffhausen|8.635|47.697|Basel|Konstanz|Frauenfeld|
+2|Thun|7.628|46.758|Bern|Interlaken|Burgdorf|
+2|Davos|9.837|46.802|Chur|St. Moritz|Klosters|
+2|Sitten|7.359|46.233|Martigny|Visp|Montreux|
+3|Solothurn|7.537|47.208|Aarau|Biel|Olten|
+3|Neuenburg|6.931|46.99|Biel|Yverdon|Freiburg|
+3|Freiburg|7.162|46.806|Bern|Neuenburg|Bulle|
+3|Aarau|8.044|47.391|Olten|Baden|Solothurn|
+3|Andermatt|8.594|46.636|Altdorf|Disentis|Airolo|
+3|Delsberg|7.344|47.366|Basel|La Chaux-de-Fonds|Pruntrut|
+3|La Chaux-de-Fonds|6.826|47.103|Le Locle|Delsberg|Yverdon|Auf rund 1000 Metern, das Schachbrett der Uhrenstädte.
+3|Glarus|9.068|47.041|Schwyz|Chur|Altdorf|
+3|Locarno|8.796|46.17|Lugano|Bellinzona|Brig|
+3|Scuol|10.298|46.797|Davos|Pontresina|Samnaun|
+3|Appenzell|9.41|47.331|Herisau|St. Gallen|Wil|
+3|Brig|7.988|46.316|Sitten|Andermatt|Kandersteg|
+3|Poschiavo|10.057|46.325|St. Moritz|Lugano|Bellinzona|
+`}
+};
+if (typeof module !== "undefined") module.exports = BILDER;
+
+const POS={"chort":[[34.84,44.69],[9.45,76.31],[56.15,26.38],[37.61,18.47],[30.95,36.58],[51.63,40.32],[64.14,84.69],[18.99,62.93],[72.43,24.22],[75.41,48.88],[40.73,84.06],[81.45,63.91],[42.95,55.87],[57.98,12.41],[38.37,52.8],[81.39,50.93],[33.13,75.08],[36.6,33.53],[24.79,42.89],[29.29,50.76],[46.47,25.65],[57.18,58],[32.84,26.73],[22.75,38.04],[66.42,40.7],[61.12,77.74],[90.37,51.14],[73.08,28.24],[45.38,71.58],[85.68,71.2]],"ort":[[53.47,32.54],[50.65,29.64],[49.96,28.54],[53.72,28.12],[29.44,33.04],[52.55,31.06],[53.96,32.98],[51.49,31.96],[52.77,27.69],[53.22,29.94],[54.55,29.91],[50.6,32.75],[48.97,33.16],[47.46,33.87],[49.11,26.69],[56.59,34.18],[58.05,32.91],[58.68,37.48],[15.99,34.26],[27.73,39.27],[18.02,34.93],[25.66,32.55],[38,59.55],[92,64.11],[55.12,64.13],[88.8,35.13],[52.99,25.04],[55.02,25.28],[43.92,23.27],[55.54,29.14],[57.15,22.29],[15.8,29.47],[82.18,63.31],[91.42,64.7],[28.6,55.02],[33.78,64.42],[31.03,72.83],[22.46,41.9],[55.02,32.23],[77.92,44.27],[98.54,65.35],[53.43,31.07],[47.61,32.85]]};</script>
 <script>
 "use strict";
 /* ===================== Hilfen ===================== */
@@ -3020,6 +3290,31 @@ for (const k in KATALOG) KATALOG[k].q.trim().split("\n").forEach(z => {
   FRAGEN.push(f);
 });
 
+for (const k in BILDER) {
+  const B = BILDER[k]; KATALOG[k] = { name: B.name, icon: B.icon, typ: "m" };
+  B.q.trim().split("\n").forEach((z, i) => {
+    const p = z.split("|"), f = { kat: k, typ: "m", lv: +p[0], t: B.frage, gross: 0 };
+    if (k === "ort") Object.assign(f, { o: [p[1], p[5], p[6], p[7]], fakt: p[8], bild: { a: "ort", src: `karten/o${i}.svg`, p: POS.ort[i] } });
+    else if (k === "chort") Object.assign(f, { o: [p[1], p[4], p[5], p[6]], fakt: p[7], bild: { a: "chort", src: "karten/schweiz.svg", p: POS.chort[i] } });
+    else Object.assign(f, { o: p.slice(2, 6), fakt: p[6], bild: k === "land" ? { a: "land", src: `karten/l${i}.svg` } : k === "flagge" ? { a: "flagge", src: `flaggen/${p[1]}.svg` } : { a: k, foto: p[1] } });
+    FRAGEN.push(f);
+  });
+}
+FRAGEN.forEach(f => f.id = f.bild ? f.kat + ":" + (f.bild.foto || f.o[0]) : f.t);
+/* Fotos kommen von Wikimedia Commons, samt Urheber und Lizenz */
+const FOTOS = {}; let fotosDa = null;
+function fotosHolen() {
+  if (fotosDa) return fotosDa; const n = [...new Set(FRAGEN.filter(f => f.bild && f.bild.foto).map(f => f.bild.foto))], nackt = h => new DOMParser().parseFromString(h || "", "text/html").body.textContent.replace(/\s+/g, " ").trim(), jobs = [];
+  for (let i = 0; i < n.length; i += 40) jobs.push(fetch("https://commons.wikimedia.org/w/api.php?origin=*&action=query&format=json&formatversion=2&prop=imageinfo&iiprop=url|extmetadata&iiextmetadatafilter=Artist|LicenseShortName&iiurlwidth=960&titles=" + encodeURIComponent(n.slice(i, i + 40).map(x => "File:" + x).join("|"))).then(r => r.json()).then(j => {
+    const alt = {}; (j.query.normalized || []).forEach(x => alt[x.to] = x.from);
+    j.query.pages.forEach(p => { const I = p.imageinfo && p.imageinfo[0]; if (!I || !I.thumburl) return; const e = I.extmetadata || {}, k = (alt[p.title] || p.title).replace(/^File:/, ""); FOTOS[k] = { url: I.thumburl, seite: I.descriptionurl, von: (nackt(e.Artist && e.Artist.value) || "unbekannt").slice(0, 60), liz: nackt(e.LicenseShortName && e.LicenseShortName.value) || "" }; });
+  }).catch(() => { }));
+  return fotosDa = Promise.all(jobs);
+}
+async function galerie() {
+  app.innerHTML = `<div class="galerie"><div><h1>Bildnachweis</h1><p>Achtung, hier stehen die Lösungen! Fotos: Wikimedia Commons, Urheber und Lizenz beim Bild. Weltkarten: Natural Earth. Schweizerkarte: Bundesamt für Statistik (BFS), GEOSTAT. Flaggen: flag-icons (MIT).</p></div></div>`;
+  await fotosHolen(); $(".galerie").insertAdjacentHTML("beforeend", FRAGEN.filter(f => f.bild && f.bild.foto).map(f => { const F = FOTOS[f.bild.foto]; return F ? `<figure><a href="${esc(F.seite)}"><img loading="lazy" src="${esc(F.url)}" alt="${esc(f.o[0])}"></a><figcaption><strong>${esc(f.o[0])}</strong><br>${esc(F.von)}, ${esc(F.liz)}</figcaption></figure>` : `<figure>Fehlt: ${esc(f.bild.foto)}</figure>`; }).join(""));
+}
 /* ===================== Start ===================== */
 function start(meldung) {
   document.documentElement.classList.remove("tv");
@@ -3028,7 +3323,7 @@ function start(meldung) {
   app.innerHTML = `<div class="start"><div id="t"></div>${meldung ? `<p class="hinweis">${esc(meldung)}</p>` : ""}
   <form id="mit"><label class="feld">Code vom Fernseher<input class="codein" id="code" maxlength="4" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="ABCD"></label><button class="btn ${tv ? "leise" : ""}">Mitspielen</button></form>
   <div style="order:${tv ? -1 : 0};display:flex;flex-direction:column;gap:1rem">${tv ? "" : ""}<button class="btn ${tv ? "" : "leise"}" id="tv">Quiz auf diesem Bildschirm zeigen</button>
-  ${fort ? `<button class="btn leise" id="fort">Letztes Spiel fortsetzen (${esc(alt.code)})</button>` : ""}</div></div>`;
+  ${fort ? `<button class="btn leise" id="fort">Letztes Spiel fortsetzen (${esc(alt.code)})</button>` : ""}</div><a class="fuss" href="#bilder" style="order:9">Bildnachweis</a></div>`;
   $("#t").append(titel(false)); $("#t").style.order = -2;
   $("#mit").onsubmit = e => { e.preventDefault(); const c = $("#code").value.toUpperCase().replace(/[^A-Z]/g, ""); if (c.length === 4) { location.hash = c; } else $("#code").focus(); };
   $("#tv").onclick = () => { ton.auf(); new Fernseher(); };
@@ -3042,17 +3337,17 @@ class Fernseher {
     try { document.documentElement.requestFullscreen().catch(() => { }); } catch (e) { }
     Object.assign(this, { code: Array.from({ length: 4 }, () => "ABCDEFGHJKLMNPRSTUVWXYZ"[rnd(23)]).join(""), sid: uid(), leute: [], teams: [], ph: "lobby", nr: -1, liste: [], v: Date.now() },
       alt || {});
-    this.set = Object.assign({ n: 20, zeit: 25, stufe: "familie", vor: false, auto: false, kats: Object.keys(KATALOG) }, lager.get("set") || {});
+    this.set = Object.assign({ n: 20, zeit: 25, stufe: "familie", vor: false, auto: false, kats: Object.keys(KATALOG) }, lager.get("set2") || {});
     this.set.kats = this.set.kats.filter(k => KATALOG[k]);
     this.v = Math.max(this.v, Date.now());
     if (alt) { this.leute.forEach(p => p.da = Date.now()); if (this.ph === "read" || this.ph === "ask") { this.nr--; this.ph = "board"; } }
-    history.replaceState(null, "", location.pathname + location.search);
+    fotosHolen(); history.replaceState(null, "", location.pathname + location.search);
     document.body.insertAdjacentHTML("beforeend", `<div class="band o"></div><div class="band u"></div><div class="leiste"></div>`);
     document.querySelectorAll(".band").forEach(b => b.style.backgroundImage = `url(${bandBild})`);
     this.netz = new Netz(PFAD + this.code + "/p", PFAD + this.code + "/h", m => this.post(m), () => this.funk());
     setInterval(() => this.funk(), 2000); setInterval(() => this.takt(), 200);
     addEventListener("keydown", e => { if (/SELECT|INPUT|BUTTON/.test(e.target.tagName)) return; if (e.key === " " || e.key === "Enter" || e.key === "ArrowRight") { e.preventDefault(); this.weiter(); } });
-    this.mal();
+    this.mal(); if (alt && this.liste.length) fotosHolen().then(() => this.vorladen());
   }
   /* --- Funk --- */
   get online() { const g = Date.now() - 25000; return this.leute.filter(p => p.da > g); }
@@ -3096,24 +3391,40 @@ class Fernseher {
   /* --- Ablauf --- */
   waehlen() {
     const G = { familie: [45, 40, 15], kinder: [80, 20, 0], knifflig: [5, 50, 45] }[this.set.stufe] || [45, 40, 15], ks = this.set.kats.length ? this.set.kats : Object.keys(KATALOG);
-    let ge = lager.get("gesehen") || []; const pool = {}; ks.forEach(k => pool[k] = mix(FRAGEN.filter(f => f.kat === k)));
+    let ge = lager.get("gesehen") || []; const pool = {}; ks.forEach(k => pool[k] = mix(FRAGEN.filter(f => f.kat === k && (!f.bild || !f.bild.foto || FOTOS[f.bild.foto]))));
     const out = []; let sack = [];
     while (out.length < this.set.n) {
       if (!Object.values(pool).some(x => x.length)) break;
       if (!sack.length) sack = mix(ks); const k = sack.pop(), P = pool[k]; if (!P.length) continue;
       let r = rnd(100), lv = 1; while (lv < 3 && r >= G[lv - 1]) { r -= G[lv - 1]; lv++; }
-      const frisch = P.filter(f => !ge.includes(f.t)), d = a => a.sort((x, y) => Math.abs(x.lv - lv) - Math.abs(y.lv - lv))[0];
-      if (!frisch.length) ge = ge.filter(t => !P.some(f => f.t === t));
+      const frisch = P.filter(f => !ge.includes(f.id)), d = a => a.sort((x, y) => Math.abs(x.lv - lv) - Math.abs(y.lv - lv))[0];
+      if (!frisch.length) ge = ge.filter(t => !P.some(f => f.id === t));
       const f = d(frisch.length ? frisch : P.slice()); P.splice(P.indexOf(f), 1); out.push(f);
     }
-    return out.map((f, i) => {
-      const q = Object.assign({}, f, { gold: (i + 1) % 5 === 0 || i === out.length - 1 ? 1 : 0 });
+    const a = out.findIndex(f => !f.bild); if (a > 0) [out[0], out[a]] = [out[a], out[0]]; // Fotos brauchen etwas Ladezeit
+    return out.map((f, i) => this.fertigen(f, (i + 1) % 5 === 0 || i === out.length - 1));
+  }
+  fertigen(f, gold) {
+    {
+      const q = Object.assign({}, f, { gold: gold ? 1 : 0 });
       if (f.typ === "m") { const richtig = f.o[0]; q.o = mix(f.o); q.c = q.o.indexOf(richtig); q.x = mix([0, 1, 2, 3].filter(j => j !== q.c)).slice(0, 2); }
       return q;
-    });
+    }
+  }
+  async vorladen() { // nacheinander, damit das WLAN und Wikimedia nicht ueberlastet werden
+    const l = this.liste; this.bereit = this.bereit || {};
+    for (const q of l) { if (l !== this.liste) return; if (!q.bild) continue; const u = this.quelle(q); if (this.bereit[u]) continue; await new Promise(ok => { const i = new Image(), t = setTimeout(ok, 8000); i.onload = () => { this.bereit[u] = i; clearTimeout(t); ok(); }; i.onerror = () => { clearTimeout(t); ok(); }; i.src = u; }); }
+  }
+  quelle(q) { return q.bild.foto ? (FOTOS[q.bild.foto] || {}).url : q.bild.src; }
+  bildHtml(q) {
+    const b = q.bild, u = esc(this.quelle(q)), rd = this.ph === "read", z = this.ph === "reveal", pkt = p => `<i class="pkt" style="left:${p[0]}%;top:${p[1]}%"></i>`;
+    if (b.foto) { const F = FOTOS[b.foto] || {}; return `<div class="rahmen">${b.a === "bild" && rd ? `<div class="quiz">?</div>` : `<img class="${b.a === "bild" && !z ? "auf" : ""}" src="${u}" alt="">`}${z ? `<span class="quelle">Foto: ${esc(F.von)}, ${esc(F.liz)}, Wikimedia Commons</span>` : ""}</div>`; }
+    if (b.a === "ort") return `<div class="rahmen karten"><img src="${u}" alt="">${rd ? `<div class="ebene flug0" style="transform-origin:${b.p[0]}% ${b.p[1]}%"><img src="karten/welt.svg" alt="">${pkt(b.p)}</div>` : ""}</div>`;
+    if (b.a === "chort") return `<div class="rahmen karten"><img src="${u}" alt="">${pkt(b.p)}</div>`;
+    return `<div class="rahmen ${b.a === "flagge" ? "flagge" : "karten"}"><img src="${u}" alt=""></div>`;
   }
   los() {
-    if (!this.leute.length) return; ton.musikAus(); this.liste = this.waehlen(); this.nr = -1;
+    if (!this.leute.length) return; ton.musikAus(); this.liste = this.waehlen(); this.nr = -1; this.vorladen();
     this.leute.forEach(p => Object.assign(p, { pt: 0, serie: 0, beste: 0, jh: -1, jd: -1, gain: 0, richtig: 0, tempo: [], schaetz: 0, a: null })); this.naechste();
   }
   get q() { return this.liste[this.nr]; }
@@ -3127,10 +3438,11 @@ class Fernseher {
   gehe() { this.mal(); this.funk(); this.sichern(); if (this.set.auto && (this.ph === "reveal" || this.ph === "board")) { clearTimeout(this.ta); this.ta = setTimeout(() => this.weiter(), this.ph === "reveal" ? 10000 : 6000); } }
   naechste() {
     this.nr++; this.ph = "read"; this.leute.forEach(p => { p.a = null; p.gain = 0; p.ok = false; });
-    const g = this.q, l = lager.get("gesehen") || []; if (!l.includes(g.t)) l.push(g.t); lager.set("gesehen", l.slice(-900));
+    if (this.q.bild && !(this.bereit || {})[this.quelle(this.q)]) { const da = this.liste.map(x => x.id), E = mix(FRAGEN.filter(f => !f.bild && !da.includes(f.id) && f.lv <= 2 && f.typ === "m")); this.liste[this.nr] = this.fertigen(E[0], this.q.gold); } // Bild nicht geladen: Ersatzfrage
+    const g = this.q, l = lager.get("gesehen") || []; if (!l.includes(g.id)) l.push(g.id); lager.set("gesehen", l.slice(-900));
     this.gehe(); ton.frage(); clearTimeout(this.tl); const beginn = Date.now(), nr = this.nr, frei = () => { if (this.ph === "read" && this.nr === nr) this.frei(); };
-    if (this.set.vor && !g.gross && this.sag(g.t, () => setTimeout(frei, Math.max(300, beginn + 3000 - Date.now())))) { this.redet = false; this.utt.onstart = () => this.redet = true; this.tl = setTimeout(() => { if (this.redet) this.tl = setTimeout(frei, g.t.length * 110); else frei(); }, 4000); }
-    else this.tl = setTimeout(frei, 2600 + Math.min(2400, g.t.length * 22));
+    if (this.set.vor && !g.gross && this.sag(g.t, () => setTimeout(frei, Math.max(300, beginn + (g.bild ? 4200 : 3000) - Date.now())))) { this.redet = false; this.utt.onstart = () => this.redet = true; this.tl = setTimeout(() => { if (this.redet) this.tl = setTimeout(frei, g.t.length * 110); else frei(); }, 4000); }
+    else this.tl = setTimeout(frei, g.bild && g.bild.a === "ort" ? 4200 : 2600 + Math.min(2400, g.t.length * 22));
   }
   sag(s, fertig) { try { if (!window.speechSynthesis) return false; speechSynthesis.cancel(); const u = this.utt = new SpeechSynthesisUtterance(s); u.lang = "de-DE"; u.rate = .98; const v = speechSynthesis.getVoices().find(x => /^de/i.test(x.lang)); if (v) u.voice = v; if (fertig) u.onend = u.onerror = fertig; speechSynthesis.speak(u); return true; } catch (e) { return false; } }
   frei() {
@@ -3184,13 +3496,13 @@ class Fernseher {
     if (this.ph === "lobby") {
       const url = location.origin + location.pathname + "#" + this.code, qr = qrcode(0, "M"); qr.addData(url); qr.make();
       const W = (id, o) => `<select id="${id}">${o.map(([v, t]) => `<option value="${v}" ${String(S[id]) === String(v) ? "selected" : ""}>${t}</option>`).join("")}</select>`;
-      app.innerHTML = `<div class="lobby"><div class="karte"><p class="url">${esc(location.host + location.pathname.replace(/\/$/, ""))}</p>${qr.createSvgTag({ cellSize: 4, margin: 0, scalable: true })}<p class="code">${this.code}</p></div>
+      app.innerHTML = `<div class="lobby"><div class="karte"><p class="url">${esc(location.host) + (location.pathname === "/" ? "" : "<wbr>" + esc(location.pathname.replace(/\/$/, "")))}</p>${qr.createSvgTag({ cellSize: 4, margin: 0, scalable: true })}<p class="code">${this.code}</p></div>
       <div class="rechts"><div id="t"></div><div class="leute" id="leute"></div>
       <div class="setz"><label>Fragen ${W("n", [[10, "10"], [15, "15"], [20, "20"], [30, "30"], [40, "40"], [60, "60"]])}</label><label>Zeit ${W("zeit", [[15, "15 s"], [25, "25 s"], [40, "40 s"]])}</label><label>Niveau ${W("stufe", [["kinder", "Kinder"], ["familie", "Ganze Familie"], ["knifflig", "Knifflig"]])}</label>
       <label><input type="checkbox" id="vor" ${S.vor ? "checked" : ""}>Fragen vorlesen</label><label><input type="checkbox" id="auto" ${S.auto ? "checked" : ""}>Automatisch weiter</label></div>
       <div class="kats">${Object.keys(KATALOG).map(k => `<button data-k="${k}" aria-pressed="${S.kats.includes(k)}">${KATALOG[k].icon} ${KATALOG[k].name}</button>`).join("")}</div></div></div>`;
       $("#t").replaceWith(titel(true)); this.leuteMalen(); ton.musikAn();
-      const sp = () => lager.set("set", S); ["n", "zeit", "stufe"].forEach(i => $("#" + i).onchange = e => { S[i] = i === "stufe" ? e.target.value : +e.target.value; sp(); e.target.blur(); });
+      const sp = () => lager.set("set2", S); ["n", "zeit", "stufe"].forEach(i => $("#" + i).onchange = e => { S[i] = i === "stufe" ? e.target.value : +e.target.value; sp(); e.target.blur(); });
       ["vor", "auto"].forEach(i => $("#" + i).onchange = e => { S[i] = e.target.checked; sp(); e.target.blur(); if (i === "vor" && S.vor) this.sag("Frohe Weihnachten!"); });
       app.querySelectorAll("[data-k]").forEach(b => b.onclick = () => { const k = b.dataset.k; S.kats = S.kats.includes(k) ? S.kats.filter(x => x !== k) : [...S.kats, k]; if (!S.kats.length) S.kats = [k]; b.setAttribute("aria-pressed", S.kats.includes(k)); b.blur(); sp(); });
     } else if (/read|ask|reveal/.test(this.ph)) {
@@ -3202,8 +3514,8 @@ class Fernseher {
       } else unten = `<div class="opts">${q.o.map((o, i) => `<div class="opt f${i} ${z ? (i === q.c ? "ja" : "nein") : ""}"><b>${FORM[i]}</b><span>${esc(o)}</span>${z ? `<span class="wer">${this.leute.filter(p => p.a && p.a.w === i).map(p => AV[p.av]).join("")}</span>` : ""}</div>`).join("")}</div>`;
       const loes = z && q.typ === "s" ? `<div>${fmt(q.c, q.unit)}</div>` : "";
       app.innerHTML = `<div class="zeile"><span>${K.icon} ${K.name}</span>${q.gold ? `<span class="gold">Goldene Frage: doppelte Punkte</span>` : ""}<span class="num">${this.nr + 1} / ${this.liste.length}</span></div>
-      <div class="frage ${lang} ${q.gross && !z ? "gross" : ""}"><div ${loes ? 'style="font-size:2.3rem;font-weight:600"' : ""}>${esc(q.t)}</div>${loes}${z && q.fakt ? `<p class="fakt">${esc(q.fakt)}</p>` : ""}</div>
-      <div class="schal" style="${this.ph === "ask" ? "" : "visibility:hidden"}"><i style="background-image:url(${schalBild})"></i></div>${unten}
+      ${q.bild ? `<div class="mitbild">${this.bildHtml(q)}<div class="seite"><div class="frage ${z && q.fakt ? "mitfakt" : ""}"><div>${esc(q.t)}</div>${z && q.fakt ? `<p class="fakt">${esc(q.fakt)}</p>` : ""}</div>${unten}</div></div><div class="schal" style="${this.ph === "ask" ? "" : "visibility:hidden"}"><i style="background-image:url(${schalBild})"></i></div>` : `<div class="frage ${lang} ${q.gross && !z ? "gross" : ""}"><div ${loes ? 'style="font-size:2.3rem;font-weight:600"' : ""}>${esc(q.t)}</div>${loes}${z && q.fakt ? `<p class="fakt">${esc(q.fakt)}</p>` : ""}</div>
+      <div class="schal" style="${this.ph === "ask" ? "" : "visibility:hidden"}"><i style="background-image:url(${schalBild})"></i></div>${unten}`}
       ${this.ph === "ask" ? `<div class="zeile" style="margin:1rem 0 0"><span id="stand"></span><span class="num" id="sek"></span></div>` : ""}`;
       if (this.ph === "ask") { this.stand(); schal($(".schal i"), this.ende - Date.now(), this.dauer); }
     } else if (this.ph === "board") {
@@ -3316,7 +3628,7 @@ class Handy {
   }
 }
 /* ===================== Los ===================== */
-function route() { const c = location.hash.slice(1).toUpperCase(); if (/^[A-Z]{4}$/.test(c)) new Handy(c); else start(); }
+function route() { const c = location.hash.slice(1).toUpperCase(); if (/^[A-Z]{4}$/.test(c)) new Handy(c); else if (c === "BILDER") galerie(); else start(); }
 let geladen = false; addEventListener("hashchange", () => { if (!window.tvSpiel) location.reload(); });
 route();
 </script>
