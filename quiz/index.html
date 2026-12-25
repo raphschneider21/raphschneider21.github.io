@@ -3260,6 +3260,37 @@ gesund: { name: "Gesundheit", icon: "🩺", typ: "m", q: `
 3|Mit welchen drei Ziffern beginnt jede Schweizer AHV-Nummer?|756|041|144|100|756 ist der Ländercode der Schweiz.
 3|Welches Hormon misst man, um die Schilddrüse zu prüfen?|TSH|PSA|HCG|LDL|
 `},
+lustig: { name: "Zum Lachen", icon: "🤣", typ: "m", q: `
+1|Was ist braun und fährt den Berg hinauf?|Ein Skibrauni|Ein Schoggihase im Taxi|Ein Bär mit Halbtax|Ein Brot auf Abwegen|
+1|Was ist orange und läuft durch den Wald?|Eine Wanderine|Ein Rüebli auf der Flucht|Ein Fuchs im Pyjama|Eine Orangette|
+1|Welches Tier kann höher springen als ein Hochhaus?|Fast jedes, Hochhäuser springen nicht|Der Floh|Das Känguru|Der Schneeleopard|
+1|Was sagt ein grosser Stift zum kleinen Stift?|Wachs mal, Stift!|Spitz dich zu!|Radier mich nicht an!|Mal sehen!|
+1|Was macht ein Pirat am Computer?|Er drückt die Enter-Taste|Er sucht das W-LAN-Meer|Er löscht das Rum-Laufwerk|Er entert den Drucker|
+1|Wie nennt man einen Bumerang, der nicht zurückkommt?|Stock|Einwegbumerang|Pechvogel|Verspäteter|
+1|Was liegt am Strand und spricht undeutlich?|Eine Nuschel|Eine Qualle mit Zahnspange|Ein Seestottern|Ein Murmelstein|
+1|Welche Handwerker essen am meisten?|Maurer, sie verputzen ganze Häuser|Bäcker, wegen der Brötchen|Stromer, wegen der Spannung|Schreiner, sie sind auf dem Holzweg|
+1|Was ist weiss und stört beim Essen?|Eine Lawine|Ein Schneemann mit Meinung|Eine Serviette mit Ton|Mayonnaise auf Rädern|
+2|Was ist rot und schlecht für die Zähne?|Ein Ziegelstein|Eine Erdbeere|Der Samichlaus|Randensaft|
+2|Welcher Peter macht am meisten Lärm?|Der Trom-Peter|Der Schwarze Peter|Der Geissenpeter|Der Peter Alexander|
+2|Welcher dieser Rekorde wurde wirklich aufgestellt?|Am weitesten ein Handy werfen|Am längsten eine Steuererklärung umarmen|Am schnellsten ein Fondue streicheln|Am lautesten schweigen|Handyweitwurf ist in Finnland sogar ein richtiger Wettbewerb.
+2|In welchem Land gibt es Weltmeisterschaften im Frauentragen?|Finnland|Italien|Portugal|Österreich|Der Siegerpreis: das Gewicht der Frau in Bier.
+2|Was rollen Menschen im englischen Gloucestershire einen Hügel hinunter und rennen hinterher?|Einen Käselaib|Ein Bierfass|Einen Autoreifen|Den Bürgermeister|
+2|Womit wählte man den Namen «Boaty McBoatface» für ein Forschungsschiff?|Mit einer Online-Abstimmung|Mit einem Würfel|Mit einem Kinderbuch|Mit einem Tippfehler|Das Schiff heisst heute «Sir David Attenborough», ein kleines U-Boot bekam den lustigen Namen.
+2|Welche Tiere rülpsen so viel, dass es sogar fürs Klima zählt?|Kühe|Hamster|Goldfische|Wellensittiche|
+2|Womit verständigen sich Heringe nachts vermutlich?|Mit Pupsgeräuschen|Mit Lichtsignalen|Mit Pfeifen|Mit Zähneklappern|Dafür gab es einen Ig-Nobelpreis.
+2|Was tun Otter beim Schlafen, damit sie nicht auseinandertreiben?|Sie halten Händchen|Sie werfen einen Anker|Sie knoten die Schwänze zusammen|Sie stellen einen Wecker|
+2|Wie heisst eine Gruppe Flamingos auf Englisch?|A flamboyance|A disco|A pinkness|A ballet|
+2|Was ist der offizielle Grund, warum Mama immer weiss, wo alles liegt?|Es ist wissenschaftlich ungeklärt|Sie hat GPS|Sie hat es versteckt|Papa hat nicht richtig geschaut|Die vierte Antwort wäre auch vertretbar.
+2|Was findet man nach Weihnachten garantiert noch bis im Juli?|Tannennadeln|Den Samichlaus|Die Quittung|Motivation|
+2|Welcher Satz fällt an jedem Familienfest?|«Bist du aber gross geworden!»|«Ich habe zu wenig gegessen.»|«Heute spreche ich nicht über Politik.»|«Bitte noch mehr Abwasch!»|
+2|Was ist das häufigste Geräusch nach dem dritten Teller Fondue chinoise?|Das Öffnen des Hosenknopfs|Vogelgezwitscher|Applaus|Joggingschuhe|
+2|Wie viele Guetsli sind «nur noch eins»?|Mindestens vier|Eins|Null|Zwei Komma fünf|
+3|Womit bezahlte ein Mann in den USA 2010 zwei Pizzen, was heute ein Vermögen wert wäre?|10’000 Bitcoin|Einem Picasso|Einem Goldbarren|Apple-Aktien|Bitcoin-Fans feiern den 22. Mai seither als Pizza Day.
+3|Gegen welches Tier zog das australische Militär 1932 erfolglos in den «Krieg»?|Emus|Kängurus|Koalas|Kaninchen|Die Vögel waren einfach zu schnell.
+3|Was ist das Nationaltier von Wales?|Ein Drache|Ein Schaf|Ein Corgi|Ein Papageitaucher|
+3|Wie heisst der Preis für Forschung, die erst zum Lachen und dann zum Denken bringt?|Ig-Nobelpreis|Goldene Himbeere|Darwin Award|Oskar der Wissenschaft|
+3|Welchen Dienstgrad hat der Pinguin Nils Olav in der norwegischen Königsgarde?|Generalmajor|Gefreiter|Koch|Leutnant|Er lebt im Zoo von Edinburgh.
+`},
 emoji: { name: "Emoji-Rätsel", icon: "🤪", typ: "m", gross: 1, q: `
 1|👸❄️⛄|Die Eiskönigin|Schneewittchen|Der Polarexpress|Ice Age|
 1|🦁👑|Der König der Löwen|Madagascar|Das Dschungelbuch|Narnia|
@@ -3811,7 +3842,7 @@ class Fernseher {
     Object.assign(this, { code: Array.from({ length: 4 }, () => "ABCDEFGHJKLMNPRSTUVWXYZ"[rnd(23)]).join(""), sid: uid(), leute: [], teams: [], ph: "lobby", nr: -1, liste: [], v: Date.now() },
       alt || {});
     this.set = Object.assign({ n: 20, zeit: 25, stufe: "familie", vor: false, auto: false, kats: Object.keys(KATALOG) }, lager.get("set2") || {});
-    const bekannt = this.set.bekannt || (lager.get("set2") ? Object.keys(KATALOG).filter(k => !["hockey", "biel", "lfc", "film", "musik", "games", "mathe", "strom", "ww2", "tscherno", "got", "nfl", "nba", "pl", "fussball", "gesund"].includes(k)) : Object.keys(KATALOG));
+    const bekannt = this.set.bekannt || (lager.get("set2") ? Object.keys(KATALOG).filter(k => !["hockey", "biel", "lfc", "film", "musik", "games", "mathe", "strom", "ww2", "tscherno", "got", "nfl", "nba", "pl", "fussball", "gesund", "lustig"].includes(k)) : Object.keys(KATALOG));
     this.set.kats = this.set.kats.filter(k => KATALOG[k]).concat(Object.keys(KATALOG).filter(k => !bekannt.includes(k) && !this.set.kats.includes(k))); this.set.bekannt = Object.keys(KATALOG); // neue Kategorien sind automatisch an
     this.v = Math.max(this.v, Date.now());
     if (alt) { this.leute.forEach(p => p.da = Date.now()); if (this.ph === "read" || this.ph === "ask") { this.nr--; this.ph = "board"; } }
