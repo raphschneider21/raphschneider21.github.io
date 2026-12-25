@@ -3991,8 +3991,8 @@ function start(meldung) {
 }
 
 /* ===================== Fernseher (Spielleitung) ===================== */
-// Sofort richtig = 1000 Punkte, in der letzten Sekunde noch 200
-const tempoPunkte = (ms, dauer) => 200 + Math.round(80 * Math.max(0, Math.min(1, 1 - (ms - 1000) / (dauer - 1000)))) * 10;
+// Tempo zaehlt nicht: jede richtige Antwort gibt gleich viel, dafuer waechst der Serienbonus
+const PUNKTE = 1000, serienBonus = n => Math.min(5, Math.max(0, n - 1)) * 300;
 class Fernseher {
   constructor(alt) {
     window.tvSpiel = this; document.documentElement.classList.add("tv"); wach();
@@ -4113,7 +4113,7 @@ class Fernseher {
     this.gehe(); if (this.set.vor && this.q.o) this.sag(this.q.typ === "w" ? "Wahr oder falsch?" : this.q.o.join(", ") + "?");
   }
   takt() {
-    if (this.ph !== "ask") return; const l = this.ende - Date.now(), pk = $("#pkt"); if (pk) { const w = tempoPunkte(this.dauer - l, this.dauer) * (this.q.gold ? 2 : 1); if (pk.textContent !== String(w)) pk.textContent = w; } const s = Math.ceil(l / 1000);
+    if (this.ph !== "ask") return; const l = this.ende - Date.now(); const s = Math.ceil(l / 1000);
     if (s !== this.sek) { this.sek = s; const e = $("#sek"); if (e) e.textContent = Math.max(0, s); if (s <= 5 && s > 0) ton.tick(); }
     if (l < -600) this.aufloesen();
   }
@@ -4121,10 +4121,10 @@ class Fernseher {
     if (this.ph !== "ask") return; const q = this.q, g = this.leute.filter(p => p.a); try { speechSynthesis.cancel(); } catch (e) { }
     if (q.typ === "s") {
       const ab = p => Math.abs(p.a.w - q.c), T = [1000, 800, 650, 500, 400, 300, 200, 150]; g.sort((a, b) => ab(a) - ab(b));
-      g.forEach(p => { const r = g.findIndex(x => ab(x) === ab(p)); p.gain = T[Math.min(r, 7)] + (ab(p) === 0 ? 300 : 0) + Math.round((tempoPunkte(p.a.z, this.dauer) - 200) / 40) * 10; p.ok = r === 0; if (r === 0) p.schaetz++; });
-    } else g.forEach(p => { p.ok = p.a.w === q.c; if (p.ok) { p.richtig++; p.tempo.push(p.a.z); p.gain = tempoPunkte(p.a.z, this.dauer); } });
+      g.forEach(p => { const r = g.findIndex(x => ab(x) === ab(p)); p.gain = T[Math.min(r, 7)] + (ab(p) === 0 ? 300 : 0); p.ok = r === 0; if (r === 0) p.schaetz++; });
+    } else g.forEach(p => { p.ok = p.a.w === q.c; if (p.ok) { p.richtig++; p.tempo.push(p.a.z); p.gain = PUNKTE; } });
     this.leute.forEach(p => {
-      if (q.typ !== "s") { p.serie = p.ok ? p.serie + 1 : 0; p.beste = Math.max(p.beste, p.serie); p.sb = p.ok ? Math.min(5, p.serie - 1) * 100 : 0; p.gain += p.sb; } else p.sb = 0;
+      if (q.typ !== "s") { p.serie = p.ok ? p.serie + 1 : 0; p.beste = Math.max(p.beste, p.serie); p.sb = p.ok ? serienBonus(p.serie) : 0; p.gain += p.sb; } else p.sb = 0;
       if (q.gold) p.gain *= 2; if (p.jd === this.nr + 1) p.gain *= 2; p.pt += p.gain;
     });
     this.ph = "reveal"; this.gehe(); ton.loesung();
@@ -4132,7 +4132,7 @@ class Fernseher {
   schluss() { this.ph = "end"; this.gehe(); setTimeout(() => ton.sieg(), 2400); }
   sichern() { lager.set("spiel", { zeit: Date.now(), code: this.code, sid: this.sid, leute: this.leute, teams: this.teams, ph: this.ph, nr: this.nr, liste: this.liste, v: this.v }); }
   rangliste() {
-    const r = this.leute.filter(p => !p.team).map(p => ({ n: p.name, av: AV[p.av], pt: p.pt, g: p.gain }));
+    const r = this.leute.filter(p => !p.team).map(p => ({ n: p.name, av: AV[p.av], pt: p.pt, g: p.gain, s: p.serie }));
     this.teams.forEach(t => { const m = this.leute.filter(p => p.team === t.id); if (m.length) r.push({ n: t.name, av: m.slice(0, 3).map(p => AV[p.av]).join(""), pt: Math.round(m.reduce((s, p) => s + p.pt, 0) / m.length), g: Math.round(m.reduce((s, p) => s + p.gain, 0) / m.length) }); });
     return r.sort((a, b) => b.pt - a.pt);
   }
@@ -4180,16 +4180,16 @@ class Fernseher {
       app.innerHTML = `<div class="zeile"><span>${K.icon} ${K.name}</span>${q.gold ? `<span class="gold">Goldene Frage: doppelte Punkte</span>` : ""}<span class="num">${this.nr + 1} / ${this.liste.length}</span></div>
       ${q.bild ? `<div class="mitbild">${this.bildHtml(q)}<div class="seite"><div class="frage ${z && q.fakt ? "mitfakt" : ""}"><div>${esc(q.t)}</div>${z && q.fakt ? `<p class="fakt">${esc(q.fakt)}</p>` : ""}</div>${unten}</div></div><div class="schal" style="${this.ph === "ask" ? "" : "visibility:hidden"}"><i style="background-image:url(${schalBild})"></i></div>` : `<div class="frage ${lang} ${q.gross && !z ? "gross" : ""}"><div ${loes ? 'style="font-size:2.3rem;font-weight:600"' : ""}>${esc(q.t)}</div>${loes}${z && q.fakt ? `<p class="fakt">${esc(q.fakt)}</p>` : ""}</div>
       <div class="schal" style="${this.ph === "ask" ? "" : "visibility:hidden"}"><i style="background-image:url(${schalBild})"></i></div>${unten}`}
-      ${this.ph === "ask" ? `<div class="zeile" style="margin:1rem 0 0"><span id="stand"></span>${q.typ === "s" ? "" : `<span class="gold">Jetzt noch <span class="num" id="pkt"></span> Punkte</span>`}<span class="num"><span id="sek"></span> s</span></div>` : ""}`;
+      ${this.ph === "ask" ? `<div class="zeile" style="margin:1rem 0 0"><span id="stand"></span><span class="num"><span id="sek"></span> s</span></div>` : ""}`;
       if (this.ph === "ask") { this.stand(); schal($(".schal i"), this.ende - Date.now(), this.dauer); }
     } else if (this.ph === "board") {
       const r = this.rangliste().slice(0, 8);
-      app.innerHTML = `<div class="rang"><h2>Zwischenstand</h2>${r.map((x, i) => `<div class="platz"><span class="num">${i + 1}</span><span>${x.av} ${esc(x.n)}</span><span class="plus num">${x.g ? "+" + fmt(x.g) : ""}</span><span class="pt">${fmt(x.pt)}</span></div>`).join("")}</div>`;
+      app.innerHTML = `<div class="rang"><h2>Zwischenstand</h2>${r.map((x, i) => `<div class="platz"><span class="num">${i + 1}</span><span>${x.av} ${esc(x.n)}${x.s >= 2 ? ` 🔥${x.s}` : ""}</span><span class="plus num">${x.g ? "+" + fmt(x.g) : ""}</span><span class="pt">${fmt(x.pt)}</span></div>`).join("")}</div>`;
     } else {
       const r = this.rangliste(), P = [];
       const beste = (f, min) => { const l = this.leute.filter(p => f(p) != null).sort((a, b) => f(b) - f(a))[0]; return l && f(l) >= min ? l : null; };
       const flink = beste(p => p.tempo.length >= 3 ? -p.tempo.reduce((a, b) => a + b, 0) / p.tempo.length : null, -1e9), serie = beste(p => p.beste, 3), sch = beste(p => p.schaetz, 1), kopf = beste(p => p.richtig, 1);
-      if (kopf) P.push(["Schlaukopf", kopf, kopf.richtig + " richtig"]); if (flink) P.push(["Schnellster Daumen", flink, "Ø " + (-(-flink.tempo.reduce((a, b) => a + b, 0) / flink.tempo.length) / 1000).toFixed(1) + " s"]); if (serie) P.push(["Längste Serie", serie, serie.beste + " am Stück"]); if (sch) P.push(["Schätzmeister", sch, sch.schaetz + "× am nächsten"]);
+      if (kopf) P.push(["Schlaukopf", kopf, kopf.richtig + " richtig"]); if (serie) P.push(["Längste Serie", serie, serie.beste + " am Stück"]); if (sch) P.push(["Schätzmeister", sch, sch.schaetz + "× am nächsten"]);
       const st = (x, i) => x ? `<div class="stufe s${i}"><b>${x.av}</b>${esc(x.n)}<div>${i}<small>${fmt(x.pt)} Punkte</small></div></div>` : "";
       app.innerHTML = `<div class="podest">${st(r[1], 2)}${st(r[0], 1)}${st(r[2], 3)}</div><div class="preise">${P.map(([t, p, w]) => `<span><b>${t}</b> ${AV[p.av]} ${esc(p.name)}, ${w}</span>`).join("")}${r.length > 3 ? `<span><b>Abwaschdienst</b> ${r[r.length - 1].av} ${esc(r[r.length - 1].n)}</span>` : ""}</div>`;
       for (let i = 0; i < 28; i++) { const f = document.createElement("div"); f.className = "flocke"; f.textContent = ["❄️", "⭐", "🎄", "❄️"][i % 4]; f.style.cssText = `left:${rnd(100)}vw;font-size:${1 + Math.random() * 2}rem;animation-duration:${5 + rnd(7)}s;animation-delay:-${rnd(10)}s`; document.body.append(f); }
@@ -4274,7 +4274,7 @@ class Handy {
       h += `<div class="joker">${q.typ === "m" ? `<button id="jh" class="${m.jh === q.i ? "an" : ""}" ${m.jh > 0 ? "disabled" : ""}>50:50${m.jh > 0 && m.jh !== q.i ? " (weg)" : ""}</button>` : "<span></span>"}<button id="jd" class="${jdAn ? "an" : ""}" ${m.jd > 0 ? "disabled" : ""}>Punkte ×2${m.jd > 0 && !jdAn ? " (weg)" : ""}</button></div>`;
     } else if (s.ph === "reveal") {
       const c = q.typ === "s" ? fmt(s.r.c, q.u) : q.o[s.r.c], gut = m.gain > 0, L = q.e ? [gut ? "Richtig" : "Leider falsch"] : gut ? LOB : TROST;
-      h = `<div class="mitte"><div class="riesig">${q.e ? (gut ? "✅" : "➖") : gut ? "🎉" : m.a ? "🙈" : "😴"}</div><h1>${m.a ? L[(q.i * 3 + m.id.charCodeAt(1)) % L.length] : "Zu spät!"}</h1><p>Richtig ist: <strong>${esc(c)}</strong></p><p style="font-size:1.8rem;font-weight:800" class="num">+${fmt(m.gain)}</p>${gut && m.z ? `<p>Antwort nach ${(m.z / 1000).toFixed(1)} Sekunden</p>` : ""}${m.sb ? `<p class="gold"><strong>🔥 ${m.serie} am Stück: +${fmt(m.sb)} Bonus</strong></p>` : ""}</div>${reakt}${fern}`;
+      h = `<div class="mitte"><div class="riesig">${q.e ? (gut ? "✅" : "➖") : gut ? "🎉" : m.a ? "🙈" : "😴"}</div><h1>${m.a ? L[(q.i * 3 + m.id.charCodeAt(1)) % L.length] : "Zu spät!"}</h1><p>Richtig ist: <strong>${esc(c)}</strong></p><p style="font-size:1.8rem;font-weight:800" class="num">+${fmt(m.gain)}</p>${m.sb ? `<p class="gold"><strong>🔥 ${m.serie} am Stück: +${fmt(m.sb)} Bonus</strong></p>` : ""}</div>${reakt}${fern}`;
     } else {
       const [r, n] = this.rang(), e = s.ph === "end"; const T = r === 1 ? (e ? "Gewonnen!" : "Du führst!") : `Platz ${r} von ${n}`;
       h = `<div class="mitte"><div class="riesig ${r === 1 ? "hopp" : ""}">${r === 1 ? "👑" : r === 2 ? "🥈" : r === 3 ? "🥉" : AV[m.av]}</div><h1>${T}</h1><p>${fmt(m.pt)} Punkte${e ? ". Frohe Weihnachten!" : ""}</p></div>${reakt}${fern}`;
